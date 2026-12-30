@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micronutriments · Console Physiologique · 13 vitamines + 4 associés + 23 minéraux</title>
+<style>
+  :root {
+    --fr-blue:#0055A4; --fr-blue-dark:#003F7D; --fr-blue-light:#E6EEF7; --fr-blue-soft:#B8CCE4;
+    --fr-red:#EF4135; --fr-red-dark:#C42B20; --fr-red-light:#FDE9E7; --fr-white:#FFFFFF;
+    --bg:#F4F7FB; --bg-2:#FFFFFF; --bg-3:#EEF3F9;
+    --panel:#FFFFFF; --panel-2:#F7FAFD; --panel-3:#EAF1F8;
+    --border:#D6E0EC; --border-2:#B8CCE4;
+    --text:#0B2545; --text-2:#2C4A6E; --text-3:#6B7F98;
+    --accent:#0055A4; --accent-soft:#E6EEF7;
+    --green:#1B7F4B; --green-soft:#E3F5EC;
+    --yellow:#B8860B; --yellow-soft:#FBF1D9;
+    --orange:#D97706; --red:#EF4135; --red-soft:#FDE9E7;
+    --purple:#6B4FBB; --purple-soft:#EFE9FB;
+    --cyan:#0E7490; --teal:#0F766E;
+    --radius:6px; --radius-lg:10px;
+    --mono:'SF Mono','JetBrains Mono','Roboto Mono',Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Roboto,sans-serif;
+    --shadow-sm:0 1px 2px rgba(11,37,69,.06);
+    --shadow-md:0 4px 12px rgba(11,37,69,.08);
+    --shadow-lg:0 12px 32px rgba(11,37,69,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer}
+  input,select,button{font-family:inherit;font-size:inherit;color:inherit}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:var(--bg-3)}
+  ::-webkit-scrollbar-thumb{background:var(--fr-blue-soft);border-radius:5px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--fr-blue)}
+
+  .tricolore-bar{position:fixed;top:0;left:0;right:0;height:3px;display:flex;z-index:9999}
+  .tricolore-bar span{flex:1;height:100%}
+  .tricolore-bar .b{background:var(--fr-blue)}
+  .tricolore-bar .w{background:var(--fr-white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .tricolore-bar .r{background:var(--fr-red)}
+
+  .app-shell{display:grid;grid-template-columns:250px 1fr;grid-template-rows:52px 1fr 28px;
+    grid-template-areas:"topbar topbar" "sidebar main" "statusbar statusbar";
+    height:100vh;overflow:hidden;padding-top:3px}
+  @media(max-width:900px){.app-shell{grid-template-columns:1fr;grid-template-areas:"topbar" "main" "statusbar"}.sidebar{display:none}}
+
+  .topbar{grid-area:topbar;background:var(--bg-2);border-bottom:1px solid var(--border);
+    display:flex;align-items:center;padding:0 16px;gap:16px;z-index:10;box-shadow:var(--shadow-sm)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;letter-spacing:-.2px}
+  .brand-logo{width:28px;height:28px;border-radius:5px;overflow:hidden;display:flex;box-shadow:0 0 0 1px var(--border)}
+  .brand-logo span{flex:1}
+  .brand-logo .b{background:var(--fr-blue)} .brand-logo .w{background:var(--fr-white)} .brand-logo .r{background:var(--fr-red)}
+  .brand-sub{color:var(--text-3);font-weight:400;font-size:11px}
+  .topbar-divider{width:1px;height:22px;background:var(--border)}
+  .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3)}
+  .breadcrumb span.active{color:var(--fr-blue);font-weight:600}
+  .breadcrumb .sep{color:var(--border-2)}
+  .topbar-spacer{flex:1}
+  .topbar-actions{display:flex;align-items:center;gap:8px}
+  .conn-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);
+    font-family:var(--mono);padding:4px 10px;border-radius:4px;background:var(--green-soft);border:1px solid rgba(27,127,75,.25)}
+  .conn-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulseDot 2s infinite}
+  @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
+  .icon-btn{width:32px;height:32px;border:1px solid var(--border);background:var(--bg-2);border-radius:6px;
+    display:flex;align-items:center;justify-content:center;color:var(--text-2);transition:all .15s;font-size:14px}
+  .icon-btn:hover{background:var(--accent-soft);color:var(--fr-blue);border-color:var(--fr-blue)}
+  .btn{padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg-2);
+    color:var(--text);font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+  .btn:hover{background:var(--accent-soft);border-color:var(--fr-blue);color:var(--fr-blue)}
+  .btn.primary{background:var(--fr-blue);border-color:var(--fr-blue);color:white}
+  .btn.primary:hover{background:var(--fr-blue-dark);border-color:var(--fr-blue-dark)}
+  .btn.danger{color:var(--fr-red);border-color:rgba(239,65,53,.3);background:white}
+  .btn.danger:hover{background:var(--fr-red-soft);border-color:var(--fr-red)}
+
+  .sidebar{grid-area:sidebar;background:var(--bg-2);border-right:1px solid var(--border);overflow-y:auto;padding:12px 8px}
+  .nav-section{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text-3);
+    padding:12px 10px 6px;font-weight:700}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;color:var(--text-2);
+    cursor:pointer;font-size:12.5px;font-weight:500;transition:all .12s;border:1px solid transparent;
+    width:100%;background:transparent;text-align:left;position:relative}
+  .nav-item:hover{background:var(--accent-soft);color:var(--fr-blue)}
+  .nav-item.active{background:var(--accent-soft);color:var(--fr-blue);border-color:var(--fr-blue-soft);font-weight:600}
+  .nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:3px;height:18px;background:var(--fr-blue);border-radius:0 3px 3px 0}
+  .nav-item .nav-icon{width:16px;text-align:center;font-size:13px;opacity:.9}
+  .nav-item .nav-badge{margin-left:auto;font-size:10px;font-family:var(--mono);background:var(--bg-3);
+    padding:1px 6px;border-radius:8px;color:var(--text-3)}
+  .nav-item.active .nav-badge{background:var(--fr-blue);color:white}
+
+  .main{grid-area:main;overflow-y:auto;padding:20px 24px;background:var(--bg)}
+  .page{display:none}
+  .page.active{display:block;animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+  .page-header{margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;
+    flex-wrap:wrap;gap:12px;padding-bottom:16px;border-bottom:2px solid var(--fr-blue);position:relative}
+  .page-header::after{content:'';position:absolute;bottom:-2px;left:0;width:60px;height:2px;background:var(--fr-red)}
+  .page-header h1{font-size:18px;font-weight:700;letter-spacing:-.3px;color:var(--fr-blue-dark)}
+  .page-header p{color:var(--text-3);font-size:12px;margin-top:2px}
+  .page-header-actions{display:flex;gap:8px}
+
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:1200px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-lg);
+    overflow:hidden;transition:border-color .15s,box-shadow .15s;box-shadow:var(--shadow-sm)}
+  .panel:hover{border-color:var(--fr-blue-soft);box-shadow:var(--shadow-md)}
+  .panel-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;
+    border-bottom:1px solid var(--border);background:var(--panel-2)}
+  .panel-header h2{font-size:12.5px;font-weight:700;letter-spacing:-.1px;display:flex;align-items:center;
+    gap:8px;color:var(--fr-blue-dark)}
+  .panel-header h2::before{content:'';width:3px;height:14px;background:var(--fr-blue);border-radius:2px}
+  .panel-header .panel-meta{font-size:11px;color:var(--text-3);font-family:var(--mono)}
+  .panel-body{padding:16px}
+  .panel-body.flush{padding:0}
+
+  .kpi{padding:14px 16px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-lg);
+    transition:all .15s;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--fr-blue) 0%,var(--fr-blue) 33%,var(--fr-white) 33%,var(--fr-white) 66%,var(--fr-red) 66%,var(--fr-red) 100%)}
+  .kpi:hover{border-color:var(--fr-blue);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .kpi-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-3);
+    font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .kpi-value{font-size:22px;font-weight:700;letter-spacing:-.5px;margin:6px 0 4px;
+    font-family:var(--mono);color:var(--fr-blue-dark)}
+  .kpi-value small{font-size:12px;color:var(--text-3);font-weight:500;margin-left:2px}
+  .kpi-sub{font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+
+  .table{width:100%;border-collapse:collapse;font-size:12px}
+  .table th{text-align:left;padding:8px 12px;font-size:10.5px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.6px;color:var(--fr-blue-dark);border-bottom:2px solid var(--fr-blue-soft);
+    background:var(--panel-2);white-space:nowrap}
+  .table td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text-2)}
+  .table tbody tr:hover td{background:var(--accent-soft);color:var(--text)}
+  .table tbody tr:last-child td{border-bottom:none}
+  .table .num{text-align:right;font-family:var(--mono)}
+  .table .accent{color:var(--fr-blue);font-weight:600}
+  .table .mono{font-family:var(--mono)}
+
+  .tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:10.5px;
+    font-weight:700;font-family:var(--mono);letter-spacing:.2px}
+  .tag::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+  .tag.green{background:var(--green-soft);color:var(--green)}
+  .tag.yellow{background:var(--yellow-soft);color:var(--yellow)}
+  .tag.orange{background:#FDF0E1;color:var(--orange)}
+  .tag.red{background:var(--fr-red-soft);color:var(--fr-red-dark)}
+  .tag.blue{background:var(--accent-soft);color:var(--fr-blue)}
+  .tag.purple{background:var(--purple-soft);color:var(--purple)}
+  .tag.gray{background:var(--bg-3);color:var(--text-3)}
+  .tag.teal{background:#CCFBF1;color:#0F766E}
+
+  .field{margin-bottom:14px} .field:last-child{margin-bottom:0}
+  .field-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .field-label{font-size:11.5px;color:var(--text-2);font-weight:600}
+  .field-value{font-family:var(--mono);font-size:11.5px;color:var(--fr-blue);font-weight:700}
+  input[type="range"]{width:100%;height:4px;-webkit-appearance:none;background:var(--bg-3);border-radius:2px;outline:none;cursor:pointer}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+    background:var(--fr-blue);border:2px solid white;box-shadow:0 0 0 1px var(--fr-blue),0 0 8px rgba(0,85,164,.3);cursor:pointer;transition:transform .12s}
+  input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+  select,input[type="number"],input[type="text"]{width:100%;padding:6px 10px;background:var(--bg-2);
+    border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px;
+    font-family:var(--mono);outline:none;transition:border-color .15s}
+  select:focus,input:focus{border-color:var(--fr-blue);box-shadow:0 0 0 3px rgba(0,85,164,.1)}
+
+  .value-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+  .value-item{padding:10px 12px;background:var(--panel-2);border-radius:6px;border:1px solid transparent;transition:all .15s}
+  .value-item:hover{border-color:var(--fr-blue-soft);background:var(--accent-soft)}
+  .value-item .v-label{font-size:10.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+  .value-item .v-value{font-size:14px;font-weight:700;font-family:var(--mono);color:var(--fr-blue);margin-top:3px;letter-spacing:-.2px}
+  .value-item .v-value.green{color:var(--green)}
+  .value-item .v-value.yellow{color:var(--yellow)}
+  .value-item .v-value.red{color:var(--fr-red)}
+  .value-item .v-value.purple{color:var(--purple)}
+
+  .alert{display:flex;gap:10px;padding:10px 12px;border-radius:6px;font-size:12px;line-height:1.5;
+    border:1px solid;margin-top:12px;border-left-width:4px}
+  .alert-icon{flex-shrink:0;font-size:14px}
+  .alert.info{background:var(--accent-soft);border-color:var(--fr-blue-soft);border-left-color:var(--fr-blue);color:var(--text-2)}
+  .alert.warn{background:var(--yellow-soft);border-color:#EFD9A0;border-left-color:var(--yellow);color:var(--text-2)}
+  .alert.danger{background:var(--fr-red-soft);border-color:#F5B7B1;border-left-color:var(--fr-red);color:var(--text-2)}
+  .alert.success{background:var(--green-soft);border-color:#A7DCC3;border-left-color:var(--green);color:var(--text-2)}
+  .alert strong{color:var(--text)}
+
+  .chart-wrap{position:relative;width:100%}
+  .chart-wrap canvas{display:block;width:100%;height:100%}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:11px;color:var(--text-3)}
+  .chart-legend-item{display:flex;align-items:center;gap:6px}
+  .chart-legend-dot{width:10px;height:3px;border-radius:2px}
+
+  .vit-card{padding:12px 14px;background:var(--panel-2);border-radius:8px;border:1px solid transparent;
+    cursor:pointer;transition:all .15s;border-left:3px solid var(--fr-blue)}
+  .vit-card:hover{background:var(--accent-soft);border-color:var(--fr-blue-soft)}
+  .vit-card.lipo{border-left-color:var(--purple)}
+  .vit-card.lipo:hover{background:var(--purple-soft);border-color:#D5C9F5}
+  .vit-card.min{border-left-color:var(--teal)}
+  .vit-card.min:hover{background:#CCFBF1;border-color:#99F6E4}
+  .vit-card.oligo{border-left-color:var(--orange)}
+  .vit-card.oligo:hover{background:#FDF0E1;border-color:#FDBA74}
+  .vit-card .vc-title{font-weight:700;color:var(--fr-blue-dark);font-size:12.5px}
+  .vit-card.lipo .vc-title{color:var(--purple)}
+  .vit-card.min .vc-title{color:var(--teal)}
+  .vit-card.oligo .vc-title{color:var(--orange)}
+  .vit-card .vc-sub{font-size:11px;color:var(--text-3);font-family:var(--mono)}
+  .vit-card .vc-role{font-size:11.5px;color:var(--text-2);margin-top:6px;line-height:1.45}
+
+  .gauge{padding:12px;background:var(--panel-2);border-radius:8px;text-align:center;
+    transition:all .15s;border:1px solid transparent}
+  .gauge:hover{background:var(--accent-soft);border-color:var(--fr-blue-soft)}
+  .gauge-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-3);font-weight:700}
+  .gauge-value{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--fr-blue-dark);margin:4px 0 6px;letter-spacing:-.3px}
+  .gauge-bar{height:4px;background:var(--bg-3);border-radius:2px;overflow:hidden}
+  .gauge-fill{height:100%;background:var(--fr-blue);border-radius:2px;transition:width .3s ease}
+  .gauge-fill.green{background:var(--green)}
+  .gauge-fill.yellow{background:var(--yellow)}
+  .gauge-fill.red{background:var(--fr-red)}
+
+  .statusbar{grid-area:statusbar;background:var(--fr-blue-dark);color:rgba(255,255,255,.85);
+    display:flex;align-items:center;padding:0 16px;font-size:11px;font-family:var(--mono);gap:16px;position:relative}
+  .statusbar::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--fr-blue) 0%,var(--fr-blue) 33%,var(--fr-white) 33%,var(--fr-white) 66%,var(--fr-red) 66%,var(--fr-red) 100%)}
+  .statusbar .sb-item{display:flex;align-items:center;gap:6px}
+  .statusbar .sb-dot{width:6px;height:6px;border-radius:50%}
+  .statusbar .sb-dot.green{background:#4ADE80;box-shadow:0 0 4px #4ADE80}
+  .statusbar .sb-spacer{flex:1}
+
+  .toast-container{position:fixed;bottom:40px;right:20px;display:flex;flex-direction:column;gap:8px;
+    z-index:1000;pointer-events:none}
+  .toast{background:white;border:1px solid var(--border);border-left:4px solid var(--fr-blue);
+    padding:10px 14px;border-radius:6px;font-size:12px;box-shadow:var(--shadow-lg);min-width:240px;
+    max-width:360px;pointer-events:auto;animation:slideIn .25s ease;display:flex;gap:10px;align-items:flex-start}
+  .toast.success{border-left-color:var(--green)}
+  .toast.warn{border-left-color:var(--yellow)}
+  .toast.error{border-left-color:var(--fr-red)}
+  .toast-title{font-weight:700;color:var(--fr-blue-dark);font-size:12px}
+  .toast-msg{color:var(--text-3);font-size:11px;margin-top:1px}
+  @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+  .modal-overlay{position:fixed;inset:0;background:rgba(11,37,69,.5);backdrop-filter:blur(2px);
+    display:none;align-items:center;justify-content:center;z-index:500;padding:20px}
+  .modal-overlay.visible{display:flex}
+  .modal{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);
+    max-width:640px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:var(--shadow-lg);position:relative}
+  .modal::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--fr-blue) 0%,var(--fr-blue) 33%,var(--fr-white) 33%,var(--fr-white) 66%,var(--fr-red) 66%,var(--fr-red) 100%)}
+  .modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 12px;
+    border-bottom:1px solid var(--border)}
+  .modal-header h3{font-size:14px;font-weight:700;color:var(--fr-blue-dark)}
+  .modal-close{background:none;border:none;color:var(--text-3);font-size:20px;width:28px;height:28px;
+    border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+  .modal-close:hover{background:var(--fr-red-soft);color:var(--fr-red)}
+  .modal-body{padding:18px;font-size:12.5px;color:var(--text-2);line-height:1.6}
+  .modal-body h4{font-size:12.5px;color:var(--fr-blue-dark);margin:12px 0 6px}
+  .modal-body ul{margin-left:18px;margin-top:6px}
+  .modal-body li{margin-bottom:4px}
+  .modal-body p{margin-bottom:8px}
+
+  .tooltip{position:fixed;background:var(--fr-blue-dark);color:white;padding:8px 12px;border-radius:6px;
+    font-size:11.5px;max-width:280px;pointer-events:none;opacity:0;transition:opacity .12s;
+    z-index:1000;box-shadow:var(--shadow-lg);line-height:1.5;font-family:var(--mono)}
+  .tooltip.visible{opacity:1}
+  .tooltip strong{color:#7CB8FF}
+
+  .divider{height:1px;background:var(--border);margin:12px 0}
+  .text-muted{color:var(--text-3)} .text-accent{color:var(--fr-blue)}
+  .text-green{color:var(--green)} .text-yellow{color:var(--yellow)} .text-red{color:var(--fr-red)}
+  .mono{font-family:var(--mono)}
+  .mt-8{margin-top:8px} .mt-12{margin-top:12px} .mt-16{margin-top:16px}
+  .formula{background:var(--panel-2);border-left:3px solid var(--fr-blue);padding:10px 14px;
+    border-radius:4px;font-family:var(--mono);font-size:12.5px;margin:8px 0;color:var(--fr-blue-dark);overflow-x:auto}
+
+  @media print{.topbar,.sidebar,.statusbar,.btn,.icon-btn{display:none!important}
+    .app-shell{display:block;height:auto}.main{padding:0;overflow:visible}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="tricolore-bar"><span class="b"></span><span class="w"></span><span class="r"></span></div>
+
+<div class="app-shell">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo"><span class="b"></span><span class="w"></span><span class="r"></span></div>
+      <div>
+        <div>Micronutriments · Console Physiologique</div>
+        <div class="brand-sub">13 vitamines · 4 associés · 23 minéraux · v2.0</div>
+      </div>
+    </div>
+    <div class="topbar-divider"></div>
+    <div class="breadcrumb">
+      <span>Nutriments</span><span class="sep">/</span>
+      <span>Micronutriments</span><span class="sep">/</span>
+      <span class="active" id="crumbPage">Vue d'ensemble</span>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <div class="conn-status"><div class="conn-dot"></div><span>RÉFÉRENTIEL</span></div>
+      <button class="btn" id="exportBtn">📥 Export</button>
+      <button class="icon-btn" id="printBtn">🖨</button>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="nav-section">Analyse</div>
+    <button class="nav-item active" data-page="overview"><span class="nav-icon">📊</span>Vue d'ensemble</button>
+    <button class="nav-item" data-page="classes"><span class="nav-icon">🧪</span>Classification</button>
+    <button class="nav-item" data-page="hydro"><span class="nav-icon">💧</span>Hydrosolubles<span class="nav-badge">9</span></button>
+    <button class="nav-item" data-page="lipo"><span class="nav-icon">🫒</span>Liposolubles<span class="nav-badge">4</span></button>
+    <button class="nav-item" data-page="apparentes"><span class="nav-icon">🔗</span>Nutriments associés<span class="nav-badge">4</span></button>
+    <div class="nav-section">Minéraux</div>
+    <button class="nav-item" data-page="majeurs"><span class="nav-icon">🦴</span>Minéraux majeurs<span class="nav-badge">7</span></button>
+    <button class="nav-item" data-page="oligo"><span class="nav-icon">⚙️</span>Oligo-éléments<span class="nav-badge">16</span></button>
+    <div class="nav-section">Physiologie</div>
+    <button class="nav-item" data-page="carences"><span class="nav-icon">🩺</span>Carences</button>
+    <button class="nav-item" data-page="apports"><span class="nav-icon">🍽️</span>Apports &amp; AJR</button>
+    <button class="nav-item" data-page="toxicite"><span class="nav-icon">⚠️</span>Toxicité</button>
+    <button class="nav-item" data-page="interactions"><span class="nav-icon">🔗</span>Interactions</button>
+    <div class="nav-section">Ressources</div>
+    <button class="nav-item" data-page="docs"><span class="nav-icon">📚</span>Documentation</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section class="page active" id="page-overview">
+      <div class="page-header">
+        <div>
+          <h1>Vue d'ensemble · Tous les micronutriments essentiels</h1>
+          <p>13 vitamines · 4 nutriments apparentés · 23 minéraux et oligo-éléments · référentiel ANSES / EFSA</p>
+        </div>
+        <div class="page-header-actions"><span class="tag green">Référentiel ANSES / EFSA</span></div>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="kpi">
+          <div class="kpi-label">Total micronutriments <span class="tag blue">40</span></div>
+          <div class="kpi-value">40</div>
+          <div class="kpi-sub">13 vitamines · 4 associés · 23 minéraux</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Vitamines <span class="tag purple">13</span></div>
+          <div class="kpi-value">13</div>
+          <div class="kpi-sub">9 hydrosolubles · 4 liposolubles</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Minéraux &amp; oligo-éléments <span class="tag teal">23</span></div>
+          <div class="kpi-value">23</div>
+          <div class="kpi-sub">7 majeurs · 16 traces</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Avec UL établie <span class="tag yellow">15</span></div>
+          <div class="kpi-value">15</div>
+          <div class="kpi-sub">Limite supérieure de sécurité</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-16">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Répartition par classe</h2>
+            <span class="panel-meta">40 nutriments</span>
+          </div>
+          <div class="panel-body">
+            <div class="chart-wrap" style="height:240px"><canvas id="chartDonut"></canvas></div>
+            <div class="chart-legend">
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--fr-blue)"></div>Hydrosolubles (9)</div>
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--purple)"></div>Liposolubles (4)</div>
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--teal)"></div>Minéraux majeurs (7)</div>
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--orange)"></div>Oligo-éléments (16)</div>
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--cyan)"></div>Nutriments associés (4)</div>
+            </div>
+            <div class="value-grid mt-12">
+              <div class="value-item"><div class="v-label">Vitamines strictes</div><div class="v-value">13</div></div>
+              <div class="value-item"><div class="v-label">Minéraux</div><div class="v-value teal">23</div></div>
+              <div class="value-item"><div class="v-label">Associés</div><div class="v-value">4</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Familles fonctionnelles</h2>
+            <span class="panel-meta">cliquez pour détail</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid grid-2" style="gap:10px">
+              <div class="vit-card" data-modal="fn-energy">
+                <div class="vc-title">⚡ Énergie &amp; métabolisme</div>
+                <div class="vc-sub">B1 · B2 · B3 · B5 · B7 · Mg · Fe · Mn</div>
+                <div class="vc-role">Cofacteurs de la glycolyse, du cycle de Krebs et de la chaîne respiratoire.</div>
+              </div>
+              <div class="vit-card" data-modal="fn-blood">
+                <div class="vc-title">🩸 Sang &amp; oxygène</div>
+                <div class="vc-sub">B9 · B12 · Fe · Cu · C · E</div>
+                <div class="vc-role">Synthèse de l'ADN, érythropoïèse, transport de l'oxygène, protection antioxydante.</div>
+              </div>
+              <div class="vit-card" data-modal="fn-bone">
+                <div class="vc-title">🦴 Os &amp; dents</div>
+                <div class="vc-sub">D · K · C · Ca · P · Mg · F</div>
+                <div class="vc-role">Minéralisation, absorption calcique, carboxylation de l'ostéocalcine.</div>
+              </div>
+              <div class="vit-card" data-modal="fn-antiox">
+                <div class="vc-title">🛡️ Antioxydant</div>
+                <div class="vc-sub">C · E · A · Zn · Se · Mn · Cu</div>
+                <div class="vc-role">Neutralisation des espèces réactives de l'oxygène, cofacteurs de la SOD et de la GPx.</div>
+              </div>
+              <div class="vit-card" data-modal="fn-neuro">
+                <div class="vc-title">🧠 Neurologie</div>
+                <div class="vc-sub">B1 · B6 · B12 · Mg · Na · K · I</div>
+                <div class="vc-role">Neurotransmetteurs, conduction nerveuse, myéline, fonction thyroïdienne.</div>
+              </div>
+              <div class="vit-card" data-modal="fn-immun">
+                <div class="vc-title">🛡️ Immunité</div>
+                <div class="vc-sub">A · C · D · Zn · Se · Fe · Cu</div>
+                <div class="vc-role">Barrières épithéliales, réponse innée et adaptative, prolifération lymphocytaire.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mt-16">
+        <div class="panel-header">
+          <h2>Tableau récapitulatif · 40 micronutriments</h2>
+          <span class="panel-meta">cliquez une ligne</span>
+        </div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead>
+              <tr><th>Nutriment</th><th>Classe</th><th>Rôle principal</th><th class="num">AJR adulte</th><th>Carence</th></tr>
+            </thead>
+            <tbody id="tbodyOverview"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSES -->
+    <section class="page" id="page-classes">
+      <div class="page-header">
+        <div>
+          <h1>Classification · 5 familles de micronutriments</h1>
+          <p>Solubilité, absorption, transport, stockage, excrétion</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="panel">
+          <div class="panel-header"><h2>Hydrosolubles</h2><span class="panel-meta">C · B1 · B2 · B3 · B5 · B6 · B7 · B9 · B12</span></div>
+          <div class="panel-body">
+            <div class="alert info">
+              <span class="alert-icon">ℹ️</span>
+              <div>Circulent <strong>librement dans le plasma</strong>, excrétion urinaire rapide. Apport régulier indispensable. Seule la <strong>B12</strong> dispose d'un stock hépatique de plusieurs années.</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Liposolubles</h2><span class="panel-meta">A · D · E · K</span></div>
+          <div class="panel-body">
+            <div class="alert warn">
+              <span class="alert-icon">⚠️</span>
+              <div>Absorption dépendante des <strong>lipides et de la bile</strong>. Stockage hépatique et adipeux prolongé → <strong>risque de toxicité</strong> en cas de surdosage (A, D).</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Minéraux majeurs</h2><span class="panel-meta">Ca · P · Mg · K · Na · Cl · S</span></div>
+          <div class="panel-body">
+            <div class="alert info">
+              <span class="alert-icon">ℹ️</span>
+              <div>Besoins <strong>> 100 mg/j</strong>. Structure osseuse, équilibre hydrique, conduction nerveuse, contraction musculaire.</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Oligo-éléments</h2><span class="panel-meta">Fe · Zn · Cu · Mn · Se · I · Cr · Mo · F · B · Si · Ni · V · Sn · Co</span></div>
+          <div class="panel-body">
+            <div class="alert info">
+              <span class="alert-icon">ℹ️</span>
+              <div>Besoins <strong>< 100 mg/j</strong>. Cofacteurs enzymatiques, hormones, structure. Marge de sécurité souvent étroite (Se, F, Cu).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Comparatif pharmacocinétique</h2><span class="panel-meta">toutes classes</span></div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead><tr><th>Critère</th><th>Hydrosolubles</th><th>Liposolubles</th><th>Minéraux majeurs</th><th>Oligo-éléments</th></tr></thead>
+            <tbody>
+              <tr><td>Absorption</td><td>Intestin grêle · transport actif</td><td>Micelles · transporteurs</td><td>Transport actif / passif</td><td>Transporteurs spécifiques</td></tr>
+              <tr><td>Stockage</td><td>Faible (B12 exception)</td><td>Foie · tissu adipeux</td><td>Os · compartiments hydriques</td><td>Foie · os · protéines</td></tr>
+              <tr><td>Excrétion</td><td>Rénale · rapide</td><td>Biliaire · lente</td><td>Rénale · fécale</td><td>Rénale · fécale</td></tr>
+              <tr><td>Risque de carence</td><td>Rapide (jours à semaines)</td><td>Lent (mois à années)</td><td>Variable</td><td>Variable · souvent latent</td></tr>
+              <tr><td>Risque de toxicité</td><td>Faible (B6, B3)</td><td>Élevé (A, D)</td><td>Modéré (Ca, Mg)</td><td>Élevé (Se, F, Cu, Fe)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HYDROSOLUBLES -->
+    <section class="page" id="page-hydro">
+      <div class="page-header">
+        <div>
+          <h1>Vitamines hydrosolubles</h1>
+          <p>9 vitamines · C et complexe B</p>
+        </div>
+        <div class="page-header-actions"><span class="tag blue">9 vitamines</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2>Tableau détaillé</h2><span class="panel-meta">cliquez une ligne</span></div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead><tr><th>Vitamine</th><th>Forme active</th><th>Rôle</th><th class="num">AJR</th><th>Carence</th></tr></thead>
+            <tbody id="tbodyHydro"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Fiches synthétiques</h2><span class="panel-meta">survolez pour résumé</span></div>
+        <div class="panel-body">
+          <div class="grid grid-3" id="cardsHydro"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIPOSOLUBLES -->
+    <section class="page" id="page-lipo">
+      <div class="page-header">
+        <div>
+          <h1>Vitamines liposolubles</h1>
+          <p>4 vitamines · A, D, E, K</p>
+        </div>
+        <div class="page-header-actions"><span class="tag purple">4 vitamines</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2>Tableau détaillé</h2><span class="panel-meta">cliquez une ligne</span></div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead><tr><th>Vitamine</th><th>Forme active</th><th>Rôle</th><th class="num">AJR</th><th>Carence</th></tr></thead>
+            <tbody id="tbodyLipo"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Fiches synthétiques</h2><span class="panel-meta">survolez pour résumé</span></div>
+        <div class="panel-body">
+          <div class="grid grid-2" id="cardsLipo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPARENTÉS -->
+    <section class="page" id="page-apparentes">
+      <div class="page-header">
+        <div>
+          <h1>Nutriments apparentés</h1>
+          <p>Choline · Carnitine · Taurine · Inositol · synthèse endogène partielle</p>
+        </div>
+        <div class="page-header-actions"><span class="tag teal">4 nutriments</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2>Tableau détaillé</h2><span class="panel-meta">cliquez une ligne</span></div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead><tr><th>Nutriment</th><th>Rôle</th><th class="num">Apport adéquat</th><th>Carence</th></tr></thead>
+            <tbody id="tbodyApparentes"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Fiches synthétiques</h2><span class="panel-meta">survolez pour résumé</span></div>
+        <div class="panel-body">
+          <div class="grid grid-2" id="cardsApparentes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINÉRAUX MAJEURS -->
+    <section class="page" id="page-majeurs">
+      <div class="page-header">
+        <div>
+          <h1>Minéraux majeurs</h1>
+          <p>Ca · P · Mg · K · Na · Cl · S · besoins > 100 mg/j</p>
+        </div>
+        <div class="page-header-actions"><span class="tag teal">7 minéraux</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2>Tableau détaillé</h2><span class="panel-meta">cliquez une ligne</span></div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead><tr><th>Minéral</th><th>Rôle</th><th class="num">AJR</th><th>Carence</th></tr></thead>
+            <tbody id="tbodyMajeurs"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Fiches synthétiques</h2><span class="panel-meta">survolez pour résumé</span></div>
+        <div class="panel-body">
+          <div class="grid grid-3" id="cardsMajeurs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OLIGO-ÉLÉMENTS -->
+    <section class="page" id="page-oligo">
+      <div class="page-header">
+        <div>
+          <h1>Oligo-éléments</h1>
+          <p>16 minéraux traces · besoins < 100 mg/j</p>
+        </div>
+        <div class="page-header-actions"><span class="tag orange">16 oligo-éléments</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2>Tableau détaillé</h2><span class="panel-meta">cliquez une ligne</span></div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead><tr><th>Oligo-élément</th><th>Rôle</th><th class="num">AJR</th><th>Carence</th></tr></thead>
+            <tbody id="tbodyOligo"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Fiches synthétiques</h2><span class="panel-meta">survolez pour résumé</span></div>
+        <div class="panel-body">
+          <div class="grid grid-3" id="cardsOligo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARENCES -->
+    <section class="page" id="page-carences">
+      <div class="page-header">
+        <div>
+          <h1>Carences · signes cliniques</h1>
+          <p>Vitamines et minéraux · symptômes précoces et tardifs</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="panel">
+          <div class="panel-header"><h2>Prévalence estimée</h2><span class="panel-meta">% population</span></div>
+          <div class="panel-body">
+            <div class="chart-wrap" style="height:320px"><canvas id="chartPrev"></canvas></div>
+            <div class="alert info mt-12">
+              <span class="alert-icon">ℹ️</span>
+              <div>Estimations illustratives agrégées. La carence en <strong>vitamine D</strong> reste la plus fréquente, suivie des <strong>folates</strong> et du <strong>fer</strong> chez la femme.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Populations à risque</h2><span class="panel-meta">4 groupes</span></div>
+          <div class="panel-body">
+            <div class="grid" style="gap:10px">
+              <div class="vit-card" data-modal="risk-vegan">
+                <div class="vc-title">🌱 Végétaliens</div>
+                <div class="vc-sub">B12 · D · B2 · Fe · Zn · Ca</div>
+                <div class="vc-role">B12 exclusivement animale · fer non héminique moins absorbé · zinc et calcium à surveiller.</div>
+              </div>
+              <div class="vit-card" data-modal="risk-elderly">
+                <div class="vc-title">👴 Sujets âgés</div>
+                <div class="vc-sub">D · B12 · B6 · folates · Ca</div>
+                <div class="vc-role">Atrophie gastrique (facteur intrinsèque), moindre exposition solaire, polymédication.</div>
+              </div>
+              <div class="vit-card" data-modal="risk-pregnancy">
+                <div class="vc-title">🤰 Grossesse</div>
+                <div class="vc-sub">B9 · B12 · D · C · Fe · I · Zn</div>
+                <div class="vc-role">Acide folique 400 µg/j avant conception · fer et iode majorés.</div>
+              </div>
+              <div class="vit-card" data-modal="risk-malabs">
+                <div class="vc-title">🧫 Malabsorption</div>
+                <div class="vc-sub">A · D · E · K · B12 · Fe · Zn · Ca</div>
+                <div class="vc-role">Cœliaque, Crohn, chirurgie bariatrique, mucoviscidose, insuffisance pancréatique.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Signes cliniques de carence · vitamines</h2><span class="panel-meta">par nutriment</span></div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead><tr><th>Nutriment</th><th>Signes précoces</th><th>Signes tardifs</th><th>Marqueur biologique</th></tr></thead>
+            <tbody id="tbodyCarences"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Signes cliniques de carence · minéraux</h2><span class="panel-meta">par nutriment</span></div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead><tr><th>Nutriment</th><th>Signes précoces</th><th>Signes tardifs</th><th>Marqueur biologique</th></tr></thead>
+            <tbody id="tbodyCarencesMin"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPORTS -->
+    <section class="page" id="page-apports">
+      <div class="page-header">
+        <div>
+          <h1>Apports journaliers recommandés</h1>
+          <p>AJR adaptés au profil · 40 micronutriments</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="panel">
+          <div class="panel-header"><h2>Calculateur de profil</h2><span class="panel-meta">AJR personnalisés</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <div class="field-label" style="margin-bottom:6px">Profil physiologique</div>
+              <select id="profil">
+                <option value="enfant">Enfant (4–8 ans)</option>
+                <option value="ado">Adolescent (14–18 ans)</option>
+                <option value="homme" selected>Adulte homme</option>
+                <option value="femme">Adulte femme</option>
+                <option value="grossesse">Femme enceinte</option>
+                <option value="allaitement">Femme allaitante</option>
+              </select>
+            </div>
+            <div class="value-grid mt-12">
+              <div class="value-item"><div class="v-label">Nutriments couverts</div><div class="v-value">40</div></div>
+              <div class="value-item"><div class="v-label">Vitamines</div><div class="v-value">13</div></div>
+              <div class="value-item"><div class="v-label">Minéraux</div><div class="v-value teal">23</div></div>
+              <div class="value-item"><div class="v-label">Associés</div><div class="v-value">4</div></div>
+            </div>
+            <div class="alert info mt-12">
+              <span class="alert-icon">ℹ️</span>
+              <div>Les AJR sont des repères de couverture des besoins de 97,5 % de la population en bonne santé.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>AJR (échelle logarithmique)</h2><span class="panel-meta">µg/jour</span></div>
+          <div class="panel-body">
+            <div class="chart-wrap" style="height:340px"><canvas id="chartAjr"></canvas></div>
+            <div class="chart-legend">
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--fr-blue)"></div>Hydrosolubles</div>
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--purple)"></div>Liposolubles</div>
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--teal)"></div>Minéraux majeurs</div>
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--orange)"></div>Oligo-éléments</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Tableau des AJR</h2><span class="panel-meta" id="profilLabel">Adulte homme</span></div>
+        <div class="panel-body flush">
+          <table class="table">
+            <thead><tr><th>Nutriment</th><th>Classe</th><th class="num">AJR</th><th>Unité</th><th class="num">Limite supérieure</th></tr></thead>
+            <tbody id="tbodyAjr"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOXICITE -->
+    <section class="page" id="page-toxicite">
+      <div class="page-header">
+        <div>
+          <h1>Toxicité &amp; hypervitaminoses / hyperminéralémies</h1>
+          <p>Limite supérieure de sécurité (UL) · marges thérapeutiques</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="panel">
+          <div class="panel-header"><h2>Simulateur de dose</h2><span class="panel-meta" id="toxStatus">Apport satisfaisant</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <div class="field-label" style="margin-bottom:6px">Nutriment</div>
+              <select id="toxVit"></select>
+            </div>
+            <div class="field">
+              <div class="field-header"><span class="field-label">Dose quotidienne</span><span class="field-value" id="toxVal">—</span></div>
+              <input type="range" id="toxDose" min="0" max="100" value="100" step="1">
+            </div>
+            <div class="grid grid-2 mt-8">
+              <div class="gauge">
+                <div class="gauge-label">% de l'AJR</div>
+                <div class="gauge-value" id="toxAjrPct">—</div>
+                <div class="gauge-bar"><div class="gauge-fill" id="toxAjrBar" style="width:0%"></div></div>
+              </div>
+              <div class="gauge">
+                <div class="gauge-label">% de la limite UL</div>
+                <div class="gauge-value" id="toxUlPct">—</div>
+                <div class="gauge-bar"><div class="gauge-fill" id="toxUlBar" style="width:0%"></div></div>
+              </div>
+            </div>
+            <div class="alert info" id="toxNote">
+              <span class="alert-icon">ℹ️</span>
+              <div>Sélectionnez un nutriment puis ajustez la dose. Le simulateur compare l'apport à l'AJR et à la limite supérieure de sécurité (UL).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Nutriments à risque de surdosage</h2><span class="panel-meta">UL établie</span></div>
+          <div class="panel-body flush">
+            <table class="table">
+              <thead><tr><th>Nutriment</th><th>Seuil UL</th><th>Effet indésirable</th></tr></thead>
+              <tbody id="tbodyTox"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Courbe dose-réponse · vitamine D</h2><span class="panel-meta">illustrative</span></div>
+        <div class="panel-body">
+          <div class="chart-wrap" style="height:240px"><canvas id="chartDose"></canvas></div>
+          <div class="chart-legend">
+            <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--yellow)"></div>Zone de carence</div>
+            <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--green)"></div>Zone optimale</div>
+            <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--fr-red)"></div>Zone de toxicité</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIONS -->
+    <section class="page" id="page-interactions">
+      <div class="page-header">
+        <div>
+          <h1>Interactions &amp; absorption</h1>
+          <p>Médicaments, nutriments et facteurs modifiant la biodisponibilité</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="panel">
+          <div class="panel-header"><h2>Interactions médicamenteuses</h2><span class="panel-meta">cliquez</span></div>
+          <div class="panel-body flush">
+            <table class="table">
+              <thead><tr><th>Nutriment</th><th>Médicament</th><th>Mécanisme</th><th>Conduite</th></tr></thead>
+              <tbody id="tbodyInteractions"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Synergies &amp; antagonismes</h2><span class="panel-meta">cliquez</span></div>
+          <div class="panel-body">
+            <div class="grid" style="gap:10px" id="cardsSynergies"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCS -->
+    <section class="page" id="page-docs">
+      <div class="page-header">
+        <div>
+          <h1>Documentation technique</h1>
+          <p>Repères, unités, hypothèses du modèle</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="panel">
+          <div class="panel-header"><h2>Unités &amp; conversions</h2></div>
+          <div class="panel-body flush">
+            <table class="table"><tbody>
+              <tr><td>Vitamine A</td><td class="num mono accent">1 ER = 1 µg rétinol</td></tr>
+              <tr><td>β-carotène</td><td class="num mono accent">12 µg = 1 ER</td></tr>
+              <tr><td>Vitamine D</td><td class="num mono accent">1 µg = 40 UI</td></tr>
+              <tr><td>Vitamine E</td><td class="num mono accent">1 mg α-TE</td></tr>
+              <tr><td>Folates</td><td class="num mono accent">1 µg DFE</td></tr>
+              <tr><td>Niacine</td><td class="num mono accent">1 mg NE</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Repères réglementaires</h2></div>
+          <div class="panel-body flush">
+            <table class="table"><tbody>
+              <tr><td>ANSES</td><td class="num mono accent">AJR France</td></tr>
+              <tr><td>EFSA</td><td class="num mono accent">PRI / UL</td></tr>
+              <tr><td>IOM / NASEM</td><td class="num mono accent">RDA / UL</td></tr>
+              <tr><td>Codex</td><td class="num mono accent">NRV</td></tr>
+              <tr><td>Règlement UE</td><td class="num mono accent">1169/2011</td></tr>
+              <tr><td>Directive 2002/46/CE</td><td class="num mono accent">Compléments</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Chiffres clés</h2></div>
+          <div class="panel-body flush">
+            <table class="table"><tbody>
+              <tr><td>Vitamines</td><td class="num mono accent">13</td></tr>
+              <tr><td>Hydrosolubles</td><td class="num mono accent">9</td></tr>
+              <tr><td>Liposolubles</td><td class="num mono accent">4</td></tr>
+              <tr><td>Minéraux majeurs</td><td class="num mono accent">7</td></tr>
+              <tr><td>Oligo-éléments</td><td class="num mono accent">16</td></tr>
+              <tr><td>Nutriments associés</td><td class="num mono accent">4</td></tr>
+              <tr><td>Total</td><td class="num mono accent">40</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mt-16">
+        <div class="panel-header"><h2>Hypothèses du modèle</h2></div>
+        <div class="panel-body">
+          <div class="alert info">
+            <span class="alert-icon">ℹ️</span>
+            <div>
+              <strong>AJR :</strong> valeurs adultes de référence (ANSES/EFSA), arrondies. Les profils enfant/adolescent appliquent un facteur ou des valeurs spécifiques.<br>
+              <strong>UL :</strong> limite supérieure de sécurité pour un apport chronique, tous apports confondus.<br>
+              <strong>Prévalences :</strong> estimations illustratives, non issues d'une méta-analyse systématique.<br>
+              <strong>Cinétique :</strong> modèle pédagogique simplifié.<br>
+              <strong>Limite :</strong> outil de vulgarisation. Ne remplace pas une prescription ni un bilan biologique.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STATUS BAR -->
+  <div class="statusbar">
+    <div class="sb-item"><div class="sb-dot green"></div>Référentiel chargé</div>
+    <div class="sb-item">Modèle : Micronutriments-40 v2.0</div>
+    <div class="sb-item">Unité : SI</div>
+    <div class="sb-spacer"></div>
+    <div class="sb-item" id="sbClock">--:--:--</div>
+    <div class="sb-item">ANSES / EFSA</div>
+  </div>
+
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Détails</h3>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script>
+/* ============================================================
+   CORE
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 2) => isFinite(x) ? x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+const fmtInt = x => isFinite(x) ? Math.round(x).toLocaleString('fr-FR') : '—';
+
+/* ============================================================
+   DATA · 40 MICRONUTRIMENTS
+   ============================================================ */
+const ALL = [];
+
+/* ---------- 9 VITAMINES HYDROSOLUBLES ---------- */
+const HYDRO = [
+  { id:'C', nom:'Vitamine C', sub:'Acide ascorbique', cat:'H', ajrM:110, ajrF:110, ul:2000, unite:'mg',
+    forme:'Acide ascorbique', role:'Antioxydant hydrosoluble · cofacteur de la prolyl-4-hydroxylase (collagène) · absorption du fer non héminique · immunité.',
+    carence:'Scorbut : gingivorragies, hémorragies sous-cutanées, retard de cicatrisation, anémie.',
+    signes:'Fatigue, gingivite', tardif:'Scorbut · hémorragies', marqueur:'Ascorbate plasmatique',
+    sources:'Agrumes, kiwi, poivron, cassis, brocoli, persil.', note:'Gène GULO inactif chez l\'homme : strictement exogène.' },
+  { id:'B1', nom:'Vitamine B1', sub:'Thiamine', cat:'H', ajrM:1.3, ajrF:1.1, ul:null, unite:'mg',
+    forme:'Thiamine pyrophosphate (TPP)', role:'Cofacteur de la pyruvate déshydrogénase, transcétolase, α-cétoglutarate déshydrogénase · métabolisme des glucides.',
+    carence:'Béribéri (neuropathie, insuffisance cardiaque) · syndrome de Wernicke-Korsakoff.',
+    signes:'Fatigue, irritabilité', tardif:'Béribéri · Wernicke-Korsakoff', marqueur:'Transcétolase érythrocytaire',
+    sources:'Céréales complètes, légumineuses, porc, levure.', note:'Carence fréquente chez l\'alcoolique chronique.' },
+  { id:'B2', nom:'Vitamine B2', sub:'Riboflavine', cat:'H', ajrM:1.6, ajrF:1.5, ul:null, unite:'mg',
+    forme:'FMN · FAD', role:'Cofacteur de la chaîne respiratoire (complexes I et II), glutathion réductase, xanthine oxydase.',
+    carence:'Chéilite angulaire, stomatite, glossite, anémie normocytaire, photophobie.',
+    signes:'Lésions des lèvres', tardif:'Anémie · neuropathie', marqueur:'Glutathion réductase érythrocytaire',
+    sources:'Lait, œufs, abats, amandes, champignons.', note:'Photosensible : conservation à l\'abri de la lumière.' },
+  { id:'B3', nom:'Vitamine B3', sub:'Niacine', cat:'H', ajrM:16, ajrF:14, ul:35, unite:'mg',
+    forme:'NAD⁺ · NADP⁺', role:'Cofacteur des déshydrogénases · substrat de PARP et sirtuines.',
+    carence:'Pellagre : dermatite, diarrhée, démence.',
+    signes:'Photosensibilité', tardif:'Pellagre', marqueur:'NAD érythrocytaire',
+    sources:'Viandes, poissons, arachides, céréales complètes.', note:'Le tryptophane peut être converti en niacine (60 mg → 1 mg).' },
+  { id:'B5', nom:'Vitamine B5', sub:'Acide pantothénique', cat:'H', ajrM:6, ajrF:5, ul:null, unite:'mg',
+    forme:'Coenzyme A (CoA)', role:'Cofacteur central : cycle de Krebs, β-oxydation, synthèse des acides gras et du cholestérol.',
+    carence:'Rare · fatigue, brûlures des pieds, alopécie.',
+    signes:'Fatigue', tardif:'Paresthésies', marqueur:'Panthoténate sanguin',
+    sources:'Ubiquitaire · foie, œufs, légumineuses.', note:'Carence isolée exceptionnelle.' },
+  { id:'B6', nom:'Vitamine B6', sub:'Pyridoxine', cat:'H', ajrM:1.7, ajrF:1.5, ul:25, unite:'mg',
+    forme:'Pyridoxal-5-phosphate (PLP)', role:'Décarboxylation des acides aminés · synthèse sérotonine, dopamine, GABA · métabolisme de l\'homocystéine.',
+    carence:'Anémie sidéroblastique, convulsions, dermatite séborrhéique, neuropathie.',
+    signes:'Dermatite', tardif:'Convulsions · anémie', marqueur:'PLP plasmatique',
+    sources:'Volaille, poisson, pommes de terre, bananes, légumineuses.', note:'Excès prolongé (> 25 mg/j) : neuropathie sensitive réversible.' },
+  { id:'B7', nom:'Vitamine B7', sub:'Biotine', cat:'H', ajrM:30, ajrF:30, ul:null, unite:'µg',
+    forme:'Biotine liée', role:'Cofacteur des carboxylases : pyruvate, acetyl-CoA, propionyl-CoA carboxylase.',
+    carence:'Rare · alopécie, dermatite, glossite, dépression.',
+    signes:'Alopécie', tardif:'Dermatite · troubles neurologiques', marqueur:'Biotine urinaire',
+    sources:'Œufs (jaune), foie, arachides, soja, céréales complètes.', note:'L\'avidine du blanc d\'œuf cru chélate la biotine.' },
+  { id:'B9', nom:'Vitamine B9', sub:'Folates', cat:'H', ajrM:400, ajrF:400, ul:1000, unite:'µg',
+    forme:'Tétrahydrofolate (THF)', role:'Transfert d\'unités monocarbonées · synthèse des purines et thymidylate · méthylation de l\'homocystéine.',
+    carence:'Anémie mégaloblastique, glossite, hyperhomocystéinémie · anomalies du tube neural.',
+    signes:'Fatigue · anémie', tardif:'Anémie mégaloblastique', marqueur:'Folates érythrocytaires',
+    sources:'Légumes verts feuillus, légumineuses, foie, agrumes.', note:'400 µg/j avant conception : −70 % de spina bifida.' },
+  { id:'B12', nom:'Vitamine B12', sub:'Cobalamine', cat:'H', ajrM:2.4, ajrF:2.4, ul:null, unite:'µg',
+    forme:'Méthylcobalamine · adénosylcobalamine', role:'Méthionine synthase · méthylmalonyl-CoA mutase · synthèse de la myéline et des globules rouges.',
+    carence:'Anémie pernicieuse, neuropathie subaiguë combinée, glossite atrophique.',
+    signes:'Paresthésies', tardif:'Anémie pernicieuse · myélopathie', marqueur:'Holo-transcobalamine',
+    sources:'Uniquement animale : viandes, poissons, œufs, laitages.', note:'Stock hépatique 3–5 ans · carence systématique chez le végétalien non supplémenté.' }
+];
+
+/* ---------- 4 VITAMINES LIPOSOLUBLES ---------- */
+const LIPO = [
+  { id:'A', nom:'Vitamine A', sub:'Rétinol', cat:'L', ajrM:800, ajrF:700, ul:3000, unite:'µg',
+    forme:'Rétinal · acide rétinoïque', role:'Cycle visuel (rhodopsine) · différenciation épithéliale · immunité · expression génique via RAR/RXR.',
+    carence:'Héméralopie, xérophtalmie, cécité nocturne, hyperkératose folliculaire.',
+    signes:'Héméralopie', tardif:'Xérophtalmie · cécité', marqueur:'Rétinol plasmatique',
+    sources:'Foie, huile de foie de poisson, œufs, laitages, β-carotène (carottes, patates douces).',
+    note:'β-carotène non toxique à forte dose ; rétinol préformé tératogène.' },
+  { id:'D', nom:'Vitamine D', sub:'Cholécalciférol', cat:'L', ajrM:15, ajrF:15, ul:100, unite:'µg',
+    forme:'1,25-dihydroxycholécalciférol (calcitriol)', role:'Absorption intestinale du calcium et du phosphate · minéralisation osseuse · immunomodulation.',
+    carence:'Rachitisme (enfant), ostéomalacie (adulte), ostéoporose, myopathie proximale.',
+    signes:'Douleurs osseuses', tardif:'Rachitisme · ostéomalacie', marqueur:'25-OH-vitamine D',
+    sources:'Synthèse cutanée (UVB) · poissons gras, huile de foie de morue, œufs, champignons.',
+    note:'La peau synthétise 80–90 % de la vitamine D.' },
+  { id:'E', nom:'Vitamine E', sub:'α-Tocophérol', cat:'L', ajrM:12, ajrF:12, ul:300, unite:'mg',
+    forme:'α-Tocophérol · tocotriénols', role:'Antioxydant liposoluble majeur · protection des AGPI membranaires · signalisation cellulaire.',
+    carence:'Rare · anémie hémolytique, neuropathie, dégénérescence spinocérébelleuse.',
+    signes:'Rare · fatigue', tardif:'Neuropathie · anémie hémolytique', marqueur:'α-Tocophérol plasmatique',
+    sources:'Huiles végétales (tournesol, germe de blé), noisettes, amandes, avocat.',
+    note:'Carence isolée exceptionnelle · survient dans les malabsorptions lipidiques.' },
+  { id:'K', nom:'Vitamine K', sub:'Phylloquinone', cat:'L', ajrM:75, ajrF:65, ul:null, unite:'µg',
+    forme:'Phylloquinone (K1) · ménaquinones (K2)', role:'γ-carboxylation des facteurs II, VII, IX, X, protéines C, S, Z · ostéocalcine · matrix Gla protein.',
+    carence:'Allongement du TP, hémorragies · déminéralisation osseuse · calcification artérielle.',
+    signes:'Ecchymoses', tardif:'Hémorragies · saignements', marqueur:'TP · INR · PIVKA-II',
+    sources:'Légumes verts (épinards, chou), huiles végétales, foie, produits fermentés (K2).',
+    note:'La flore intestinale synthétise de la K2, mais en quantité insuffisante.' }
+];
+
+/* ---------- 4 NUTRIMENTS APPARENTÉS ---------- */
+const APPARENTES = [
+  { id:'CHOLINE', nom:'Choline', sub:'Vitamine-like', cat:'AP', ajrM:550, ajrF:425, ul:3500, unite:'mg',
+    role:'Précurseur de l\'acétylcholine et de la phosphatidylcholine · transport des lipides · méthylation (bétaïne).',
+    carence:'Stéatose hépatique, troubles cognitifs, élévation des transaminases.',
+    signes:'Stéatose', tardif:'Déficit cognitif', marqueur:'Choline plasmatique',
+    sources:'Œufs, foie, poisson, soja, germe de blé.', note:'Apport adéquat (AI) · UL 3 500 mg/j.' },
+  { id:'CARNITINE', nom:'L-Carnitine', sub:'Vitamine-like', cat:'AP', ajrM:null, ajrF:null, ul:null, unite:'mg',
+    role:'Transport des acides gras à longue chaîne dans la mitochondrie pour la β-oxydation.',
+    carence:'Fatigue, myopathie, cardiomyopathie (déficit primaire ou hémodialyse).',
+    signes:'Fatigue', tardif:'Myopathie', marqueur:'Carnitine libre plasmatique',
+    sources:'Viande rouge, produits laitiers · synthèse endogène (lysine + méthionine).', note:'Pas d\'AJR établi · synthèse endogène suffisante chez l\'adulte sain.' },
+  { id:'TAURINE', nom:'Taurine', sub:'Acide aminé sulfoné', cat:'AP', ajrM:null, ajrF:null, ul:null, unite:'mg',
+    role:'Conjugaison des acides biliaires · osmorégulation · fonction cardiaque et rétinienne · neuromodulation.',
+    carence:'Rare · dégénérescence rétinienne (animaux), troubles cardiaques.',
+    signes:'Rare', tardif:'Rétinopathie', marqueur:'Taurine plasmatique',
+    sources:'Produits de la mer, viande, lait maternel · synthèse endogène (cystéine).', note:'Synthèse endogène insuffisante chez le nouveau-né prématuré.' },
+  { id:'INOSITOL', nom:'Inositol', sub:'Myo-inositol', cat:'AP', ajrM:null, ajrF:null, ul:null, unite:'mg',
+    role:'Précurseur des phosphoinositides · transduction des signaux · métabolisme du glucose · fertilité.',
+    carence:'Rare · syndrome des ovaires polykystiques (déficit relatif), troubles de l\'humeur.',
+    signes:'Rare', tardif:'SOPK · troubles métaboliques', marqueur:'Myo-inositol plasmatique',
+    sources:'Fruits, légumes, céréales complètes, agrumes · synthèse rénale.', note:'Pas d\'AJR · utilisé en nutrithérapie (SOPK, résistance à l\'insuline).' }
+];
+
+/* ---------- 7 MINÉRAUX MAJEURS ---------- */
+const MAJEURS = [
+  { id:'CA', nom:'Calcium', sub:'Ca', cat:'M', ajrM:1000, ajrF:1000, ul:2500, unite:'mg',
+    role:'Minéralisation osseuse et dentaire · contraction musculaire · coagulation · transmission nerveuse · signalisation intracellulaire.',
+    carence:'Ostéoporose, rachitisme, tétanie, convulsions, fractures.',
+    signes:'Crampes', tardif:'Ostéoporose · fractures', marqueur:'Calcémie · densitométrie',
+    sources:'Produits laitiers, légumes verts, amandes, sardines en conserve.', note:'Absorption dépendante de la vitamine D.' },
+  { id:'P', nom:'Phosphore', sub:'P', cat:'M', ajrM:700, ajrF:700, ul:null, unite:'mg',
+    role:'Minéralisation osseuse (hydroxyapatite) · phospholipides membranaires · ATP · acides nucléiques · tampon acido-basique.',
+    carence:'Rachitisme, ostéomalacie, faiblesse musculaire, confusion.',
+    signes:'Faiblesse', tardif:'Rachitisme', marqueur:'Phosphatémie',
+    sources:'Produits laitiers, viandes, poissons, céréales complètes, légumineuses.', note:'Pas d\'UL établie · l\'excès est éliminé par le rein.' },
+  { id:'MG', nom:'Magnésium', sub:'Mg', cat:'M', ajrM:420, ajrF:360, ul:250, unite:'mg',
+    role:'Cofacteur de plus de 300 enzymes · synthèse d\'ATP · contraction musculaire · conduction nerveuse · pression artérielle.',
+    carence:'Crampes, tremblements, arythmies, fatigue, hypokaliémie, hypocalcémie.',
+    signes:'Crampes', tardif:'Arythmies · tétanie', marqueur:'Magnésémie',
+    sources:'Céréales complètes, légumineuses, noix, légumes verts, chocolat noir.', note:'UL 250 mg/j pour le magnésium supplémenté (hors alimentaire).' },
+  { id:'K', nom:'Potassium', sub:'K', cat:'M', ajrM:3500, ajrF:3500, ul:null, unite:'mg',
+    role:'Principal cation intracellulaire · potentiel de repos membranaire · conduction nerveuse · contraction cardiaque · équilibre hydrique.',
+    carence:'Hypokaliémie : faiblesse musculaire, arythmies, ileus, fatigue.',
+    signes:'Faiblesse', tardif:'Arythmies', marqueur:'Kaliémie',
+    sources:'Fruits (banane, abricot), légumes, pommes de terre, légumineuses.', note:'Pas d\'UL · l\'excès est excrété par le rein (sauf insuffisance rénale).' },
+  { id:'NA', nom:'Sodium', sub:'Na', cat:'M', ajrM:1500, ajrF:1500, ul:2300, unite:'mg',
+    role:'Principal cation extracellulaire · équilibre hydrique · potentiel d\'action · transport membranaire.',
+    carence:'Hyponatrémie : confusion, convulsions, coma (rare en dehors de causes pathologiques).',
+    signes:'Confusion', tardif:'Convulsions', marqueur:'Natrémie',
+    sources:'Sel de table, aliments transformés, pain.', note:'UL ~2 300 mg/j · réduction recommandée dans l\'hypertension.' },
+  { id:'CL', nom:'Chlorure', sub:'Cl', cat:'M', ajrM:2300, ajrF:2300, ul:null, unite:'mg',
+    role:'Principal anion extracellulaire · équilibre acido-basique · sécrétion gastrique (HCl) · équilibre hydrique.',
+    carence:'Hypochlorémie : alcalose métabolique, déshydratation.',
+    signes:'Alcalose', tardif:'Déshydratation', marqueur:'Chlorémie',
+    sources:'Sel de table, aliments transformés.', note:'Pas d\'UL · apport lié au sodium.' },
+  { id:'S', nom:'Soufre', sub:'S', cat:'M', ajrM:null, ajrF:null, ul:null, unite:'mg',
+    role:'Constituant de la méthionine, cystéine, glutathion, biotine, thiamine, CoA · ponts disulfures des protéines · détoxification.',
+    carence:'Rare · carence en acides aminés soufrés.',
+    signes:'Rare', tardif:'—', marqueur:'—',
+    sources:'Œufs, viandes, poissons, légumineuses, crucifères.', note:'Pas d\'AJR · apport assuré par les protéines.' }
+];
+
+/* ---------- 16 OLIGO-ÉLÉMENTS ---------- */
+const OLIGO = [
+  { id:'FE', nom:'Fer', sub:'Fe', cat:'O', ajrM:11, ajrF:16, ul:45, unite:'mg',
+    role:'Hémoglobine et myoglobine (transport de l\'O₂) · cytochromes de la chaîne respiratoire · catalase · synthèse de l\'ADN.',
+    carence:'Anémie ferriprive : fatigue, pâleur, dyspnée, onycholyse, pica.',
+    signes:'Fatigue', tardif:'Anémie ferriprive', marqueur:'Ferritine',
+    sources:'Viandes rouges, foie, légumineuses, épinards, fer non héminique (absorption favorisée par la vitamine C).', note:'UL 45 mg/j · surcharge dangereuse (hémochromatose).' },
+  { id:'ZN', nom:'Zinc', sub:'Zn', cat:'O', ajrM:11, ajrF:8, ul:25, unite:'mg',
+    role:'Cofacteur de plus de 300 enzymes · synthèse des protéines et de l\'ADN · immunité · cicatrisation · goût et odorat.',
+    carence:'Retard de croissance, dermatite, alopécie, dysgueusie, immunodépression, hypogonadisme.',
+    signes:'Dermatite', tardif:'Retard de croissance', marqueur:'Zinc plasmatique',
+    sources:'Viandes, fruits de mer, noix, légumineuses, céréales complètes.', note:'UL 25 mg/j · l\'excès induit une carence en cuivre.' },
+  { id:'CU', nom:'Cuivre', sub:'Cu', cat:'O', ajrM:1.5, ajrF:1.5, ul:5, unite:'mg',
+    role:'Cofacteur de la cytochrome c oxydase, superoxyde dismutase, céruléoplasmine · métabolisme du fer · synthèse du collagène.',
+    carence:'Anémie microcytaire, neutropénie, myélopathie, ostéoporose.',
+    signes:'Anémie', tardif:'Myélopathie', marqueur:'Cuprémie · céruléoplasmine',
+    sources:'Foie, fruits de mer, noix, cacao, champignons.', note:'UL 5 mg/j · excès (maladie de Wilson) : hépatotoxicité.' },
+  { id:'MN', nom:'Manganèse', sub:'Mn', cat:'O', ajrM:2.8, ajrF:2.3, ul:null, unite:'mg',
+    role:'Cofacteur de la superoxyde dismutase mitochondriale, arginase, pyruvate carboxylase · synthèse des protéoglycanes osseux.',
+    carence:'Rare · retard de croissance, dermatite, hypocholestérolémie.',
+    signes:'Rare', tardif:'Dermatite', marqueur:'Manganèse sanguin',
+    sources:'Céréales complètes, noix, thé, légumineuses, fruits de mer.', note:'Pas d\'UL · toxicité neurologique en inhalation professionnelle.' },
+  { id:'SE', nom:'Sélénium', sub:'Se', cat:'O', ajrM:70, ajrF:60, ul:255, unite:'µg',
+    role:'Cofacteur de la glutathion peroxydase et de la iodothyronine désiodase · protection antioxydante · métabolisme thyroïdien.',
+    carence:'Myocardiopathie (maladie de Keshan), chondrodystrophie, dysfonction thyroïdienne.',
+    signes:'Fatigue', tardif:'Cardiomyopathie', marqueur:'Sélénium plasmatique',
+    sources:'Noix du Brésil, poissons, viandes, céréales (teneur dépendante du sol).', note:'UL 255 µg/j (EFSA 2023) · marge étroite.' },
+  { id:'I', nom:'Iode', sub:'I', cat:'O', ajrM:150, ajrF:150, ul:600, unite:'µg',
+    role:'Synthèse des hormones thyroïdiennes T3 et T4 · croissance · développement neurologique fœtal.',
+    carence:'Goitre, hypothyroïdie, crétinisme (carence fœtale), troubles cognitifs.',
+    signes:'Goitre', tardif:'Hypothyroïdie', marqueur:'Iodurie',
+    sources:'Sel iodé, produits de la mer, laitages.', note:'UL 600 µg/j · excès : dysthyroïdie.' },
+  { id:'CR', nom:'Chrome', sub:'Cr', cat:'O', ajrM:null, ajrF:null, ul:null, unite:'µg',
+    role:'Potentialisation de l\'action de l\'insuline · métabolisme des glucides et des lipides.',
+    carence:'Intolérance au glucose, hyperglycémie (rare).',
+    signes:'Rare', tardif:'Intolérance au glucose', marqueur:'Chrome urinaire',
+    sources:'Viandes, céréales complètes, noix, levure de bière.', note:'Pas d\'UL ni d\'AJR consensuel.' },
+  { id:'MO', nom:'Molybdène', sub:'Mo', cat:'O', ajrM:50, ajrF:50, ul:600, unite:'µg',
+    role:'Cofacteur de la xanthine oxydase, sulfite oxydase, aldéhyde oxydase · catabolisme des purines et des acides aminés soufrés.',
+    carence:'Rare · troubles neurologiques, intolérance aux sulfites.',
+    signes:'Rare', tardif:'Troubles neurologiques', marqueur:'Molybdène urinaire',
+    sources:'Légumineuses, céréales complètes, noix, abats.', note:'UL 600 µg/j.' },
+  { id:'F', nom:'Fluor', sub:'F', cat:'O', ajrM:3.5, ajrF:3.2, ul:7, unite:'mg',
+    role:'Minéralisation de l\'émail dentaire · prévention des caries · formation osseuse.',
+    carence:'Carie dentaire · ostéoporose (débat).',
+    signes:'Carie', tardif:'Ostéoporose', marqueur:'Fluor urinaire',
+    sources:'Eau fluorée, thé, poissons de mer.', note:'UL 7 mg/j (adulte) · excès : fluorose dentaire et osseuse.' },
+  { id:'B', nom:'Bore', sub:'B', cat:'O', ajrM:null, ajrF:null, ul:10, unite:'mg',
+    role:'Métabolisme du calcium, du magnésium et de la vitamine D · santé osseuse · fonction cognitive.',
+    carence:'Rare · ostéoporose (débat).',
+    signes:'Rare', tardif:'—', marqueur:'Bore urinaire',
+    sources:'Fruits, légumes, légumineuses, noix.', note:'UL 10 mg/j.' },
+  { id:'SI', nom:'Silicium', sub:'Si', cat:'O', ajrM:null, ajrF:null, ul:null, unite:'mg',
+    role:'Synthèse du collagène et des protéoglycanes · santé osseuse, cutanée, unguéale et capillaire.',
+    carence:'Rare · fragilité osseuse et unguéale.',
+    signes:'Rare', tardif:'—', marqueur:'Silicium urinaire',
+    sources:'Céréales complètes, eau, légumes, prêle.', note:'Pas d\'UL ni d\'AJR.' },
+  { id:'NI', nom:'Nickel', sub:'Ni', cat:'O', ajrM:null, ajrF:null, ul:null, unite:'µg',
+    role:'Cofacteur de l\'uréase · rôle dans l\'absorption du fer (données limitées).',
+    carence:'Rare · anémie, retard de croissance (animaux).',
+    signes:'Rare', tardif:'—', marqueur:'Nickel urinaire',
+    sources:'Céréales complètes, noix, chocolat, légumineuses.', note:'Pas d\'UL · allergie de contact fréquente.' },
+  { id:'V', nom:'Vanadium', sub:'V', cat:'O', ajrM:null, ajrF:null, ul:null, unite:'µg',
+    role:'Inhibition des phosphatases · effet insulino-mimétique (données limitées).',
+    carence:'Rare · —',
+    signes:'Rare', tardif:'—', marqueur:'Vanadium urinaire',
+    sources:'Champignons, fruits de mer, céréales complètes, poivre noir.', note:'Pas d\'UL · toxicité à forte dose.' },
+  { id:'SN', nom:'Étain', sub:'Sn', cat:'O', ajrM:null, ajrF:null, ul:null, unite:'mg',
+    role:'Rôle physiologique mal connu · peut interférer avec le métabolisme du zinc et du cuivre.',
+    carence:'—',
+    signes:'—', tardif:'—', marqueur:'—',
+    sources:'Aliments en conserve (étain), eau.', note:'Pas d\'UL · l\'excès peut être toxique.' },
+  { id:'CO', nom:'Cobalt', sub:'Co', cat:'O', ajrM:null, ajrF:null, ul:null, unite:'µg',
+    role:'Constituant de la vitamine B12 · cofacteur de certaines enzymes bactériennes.',
+    carence:'Carence liée à celle de la B12 (anémie, neuropathie).',
+    signes:'Anémie', tardif:'Neuropathie', marqueur:'Cobalamine sérique',
+    sources:'Uniquement via la vitamine B12 (produits animaux).', note:'Pas d\'AJR isolé · le cobalt libre est toxique.' },
+  { id:'SN2', nom:'Étain', sub:'Sn', cat:'O', ajrM:null, ajrF:null, ul:null, unite:'mg',
+    role:'Rôle physiologique mal connu · peut interférer avec le métabolisme du zinc et du cuivre.',
+    carence:'—',
+    signes:'—', tardif:'—', marqueur:'—',
+    sources:'Aliments en conserve (étain), eau.', note:'Pas d\'UL · l\'excès peut être toxique.' }
+];
+
+/* Fusion */
+ALL.push(...HYDRO, ...LIPO, ...APPARENTES, ...MAJEURS, ...OLIGO);
+
+/* ============================================================
+   MODAL DATA
+   ============================================================ */
+const modalData = {};
+
+ALL.forEach(v => {
+  const ajrTxt = v.ajrM != null ? `${v.ajrM} ${v.unite}/j (homme)` : 'Non établi';
+  const ulTxt = v.ul ? `${v.ul} ${v.unite}/j` : 'Non établie';
+  modalData['nut-' + v.id] = {
+    title: `${v.nom} — ${v.sub}`,
+    body: `<p>${v.role}</p>
+      <h4>Carence</h4><p>${v.carence}</p>
+      <h4>Sources</h4><p>${v.sources}</p>
+      <h4>Repères</h4>
+      <ul>
+        <li>AJR adulte : <strong>${ajrTxt}</strong></li>
+        <li>Limite supérieure : <strong>${ulTxt}</strong></li>
+      </ul>
+      <h4>À retenir</h4><p>${v.note || '—'}</p>`
+  };
+});
+
+/* Fonctions */
+Object.assign(modalData, {
+  'fn-energy': { title: '⚡ Énergie & métabolisme', body: '<p>Les vitamines B et plusieurs minéraux sont les <strong>cofacteurs indispensables</strong> des voies cataboliques.</p><ul><li><strong>B1 (TPP)</strong> : pyruvate déshydrogénase, cycle de Krebs</li><li><strong>B2 (FAD/FMN)</strong> : complexes I et II</li><li><strong>B3 (NAD/NADP)</strong> : déshydrogénases</li><li><strong>B5 (CoA)</strong> : β-oxydation</li><li><strong>Mg</strong> : ATP, glycolyse</li><li><strong>Fe</strong> : cytochromes</li><li><strong>Mn</strong> : SOD mitochondriale</li></ul>' },
+  'fn-blood': { title: '🩸 Sang & oxygène', body: '<p>Érythropoïèse et transport de l\'oxygène :</p><ul><li><strong>B9, B12</strong> : synthèse de l\'ADN</li><li><strong>Fe</strong> : hémoglobine</li><li><strong>Cu</strong> : céruléoplasmine, ferroxydase</li><li><strong>C</strong> : absorption du fer</li><li><strong>E</strong> : protection membranaire</li></ul>' },
+  'fn-bone': { title: '🦴 Os & dents', body: '<p>Minéralisation et qualité osseuse :</p><ul><li><strong>Ca, P</strong> : hydroxyapatite</li><li><strong>D</strong> : absorption calcique</li><li><strong>K</strong> : carboxylation de l\'ostéocalcine</li><li><strong>C</strong> : collagène</li><li><strong>Mg</strong> : cristallisation</li><li><strong>F</strong> : émail dentaire</li></ul>' },
+  'fn-antiox': { title: '🛡️ Antioxydant', body: '<p>Réseau antioxydant :</p><ul><li><strong>C, E, A</strong> : piégeurs de radicaux</li><li><strong>Zn, Cu, Mn</strong> : superoxyde dismutase</li><li><strong>Se</strong> : glutathion peroxydase</li></ul>' },
+  'fn-neuro': { title: '🧠 Neurologie', body: '<p>Fonction nerveuse :</p><ul><li><strong>B1</strong> : métabolisme énergétique neuronal</li><li><strong>B6</strong> : neurotransmetteurs</li><li><strong>B12</strong> : myéline</li><li><strong>Mg</strong> : conduction</li><li><strong>Na, K</strong> : potentiel d\'action</li><li><strong>I</strong> : hormones thyroïdiennes</li></ul>' },
+  'fn-immun': { title: '🛡️ Immunité', body: '<p>Réponse immunitaire :</p><ul><li><strong>A</strong> : barrières épithéliales</li><li><strong>C</strong> : fonction phagocytaire</li><li><strong>D</strong> : immunomodulation</li><li><strong>Zn</strong> : prolifération lymphocytaire</li><li><strong>Se</strong> : GPx</li><li><strong>Fe</strong> : différenciation</li></ul>' },
+  'risk-vegan': { title: '🌱 Végétaliens', body: '<p>Carences spécifiques :</p><ul><li><strong>B12</strong> : systématique sans supplémentation</li><li><strong>D, B2, Ca</strong> : apports réduits</li><li><strong>Fe, Zn</strong> : biodisponibilité moindre</li></ul>' },
+  'risk-elderly': { title: '👴 Sujets âgés', body: '<p>Mécanismes :</p><ul><li><strong>B12</strong> : atrophie gastrique</li><li><strong>D</strong> : moindre synthèse cutanée</li><li><strong>B6, folates</strong> : apports faibles</li><li><strong>Ca</strong> : absorption diminuée</li></ul>' },
+  'risk-pregnancy': { title: '🤰 Grossesse', body: '<p>Besoins majorés :</p><ul><li><strong>B9</strong> : 600 µg/j</li><li><strong>B12</strong> : 2,6 µg/j</li><li><strong>D</strong> : 15 µg/j</li><li><strong>Fe</strong> : 16 mg/j</li><li><strong>I</strong> : 200 µg/j</li></ul>' },
+  'risk-malabs': { title: '🧫 Malabsorption', body: '<p>Carences multiples :</p><ul><li><strong>A, D, E, K</strong> : malabsorption lipidique</li><li><strong>B12, Fe, Zn, Ca</strong> : atteinte iléale</li></ul>' }
+});
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+function toast(title, msg, type = 'info', duration = 3000) {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<div><div class="toast-title">${title}</div><div class="toast-msg">${msg}</div></div>`;
+  $('toasts').appendChild(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity .3s, transform .3s';
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(20px)';
+    setTimeout(() => el.remove(), 300);
+  }, duration);
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+const pageTitles = {
+  overview: "Vue d'ensemble", classes: "Classification", hydro: "Hydrosolubles",
+  lipo: "Liposolubles", apparentes: "Nutriments associés", majeurs: "Minéraux majeurs",
+  oligo: "Oligo-éléments", carences: "Carences", apports: "Apports & AJR",
+  toxicite: "Toxicité", interactions: "Interactions", docs: "Documentation"
+};
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const page = item.dataset.page;
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    item.classList.add('active');
+    $('page-' + page).classList.add('active');
+    $('crumbPage').textContent = pageTitles[page] || page;
+    setTimeout(() => redrawPage(page), 70);
+  });
+});
+
+/* ============================================================
+   TOOLTIP
+   ============================================================ */
+const tooltip = $('tooltip');
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest('[data-tooltip]');
+  if (!el) return;
+  tooltip.innerHTML = el.dataset.tooltip;
+  tooltip.classList.add('visible');
+});
+document.addEventListener('mousemove', e => {
+  if (!tooltip.classList.contains('visible')) return;
+  const w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + w > window.innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > window.innerHeight - 8) y = e.clientY - h - 14;
+  tooltip.style.left = x + 'px';
+  tooltip.style.top = y + 'px';
+});
+document.addEventListener('mouseout', e => {
+  if (!e.target.closest('[data-tooltip]')) return;
+  tooltip.classList.remove('visible');
+});
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-modal]');
+  if (!el) return;
+  const data = modalData[el.dataset.modal];
+  if (!data) return;
+  $('modalTitle').textContent = data.title;
+  $('modalBody').innerHTML = data.body;
+  $('modalOverlay').classList.add('visible');
+});
+$('modalClose').addEventListener('click', () => $('modalOverlay').classList.remove('visible'));
+$('modalOverlay').addEventListener('click', e => {
+  if (e.target === $('modalOverlay')) $('modalOverlay').classList.remove('visible');
+});
+
+/* ============================================================
+   CANVAS HELPERS
+   ============================================================ */
+function setupCanvas(c) {
+  if (!c) return null;
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return null;
+  c.width = rect.width * dpr;
+  c.height = rect.height * dpr;
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W: rect.width, H: rect.height };
+}
+
+/* ============================================================
+   TAGS
+   ============================================================ */
+function catTag(cat) {
+  if (cat === 'H') return '<span class="tag blue">Hydrosoluble</span>';
+  if (cat === 'L') return '<span class="tag purple">Liposoluble</span>';
+  if (cat === 'AP') return '<span class="tag teal">Associé</span>';
+  if (cat === 'M') return '<span class="tag teal">Minéral majeur</span>';
+  if (cat === 'O') return '<span class="tag orange">Oligo-élément</span>';
+  return '';
+}
+
+/* ============================================================
+   RENDER TABLES
+   ============================================================ */
+function renderTables() {
+  /* Overview */
+  $('tbodyOverview').innerHTML = ALL.map(v => {
+    const ajr = v.ajrM != null ? `${v.ajrM} ${v.unite}` : '—';
+    return `<tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong><br><span class="mono text-muted" style="font-size:10.5px">${v.sub}</span></td>
+      <td>${catTag(v.cat)}</td>
+      <td>${v.role.split('·')[0].trim()}</td>
+      <td class="num accent">${ajr}</td>
+      <td>${v.carence.split(':')[0].split('·')[0].trim()}</td>
+    </tr>`;
+  }).join('');
+
+  /* Hydrosolubles */
+  $('tbodyHydro').innerHTML = HYDRO.map(v => `
+    <tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong><br><span class="mono text-muted" style="font-size:10.5px">${v.sub}</span></td>
+      <td class="mono">${v.forme}</td>
+      <td>${v.role.split('·')[0].trim()}</td>
+      <td class="num accent">${v.ajrM} ${v.unite}</td>
+      <td>${v.carence.split(':')[0].split('·')[0].trim()}</td>
+    </tr>`).join('');
+  $('cardsHydro').innerHTML = HYDRO.map(v => cardHtml(v, '')).join('');
+
+  /* Liposolubles */
+  $('tbodyLipo').innerHTML = LIPO.map(v => `
+    <tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong><br><span class="mono text-muted" style="font-size:10.5px">${v.sub}</span></td>
+      <td class="mono">${v.forme}</td>
+      <td>${v.role.split('·')[0].trim()}</td>
+      <td class="num accent">${v.ajrM} ${v.unite}</td>
+      <td>${v.carence.split(':')[0].split('·')[0].trim()}</td>
+    </tr>`).join('');
+  $('cardsLipo').innerHTML = LIPO.map(v => cardHtml(v, 'lipo')).join('');
+
+  /* Apparentés */
+  $('tbodyApparentes').innerHTML = APPARENTES.map(v => `
+    <tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong><br><span class="mono text-muted" style="font-size:10.5px">${v.sub}</span></td>
+      <td>${v.role.split('·')[0].trim()}</td>
+      <td class="num accent">${v.ajrM != null ? v.ajrM + ' ' + v.unite : 'Non établi'}</td>
+      <td>${v.carence.split(':')[0].split('·')[0].trim()}</td>
+    </tr>`).join('');
+  $('cardsApparentes').innerHTML = APPARENTES.map(v => cardHtml(v, 'min')).join('');
+
+  /* Majeurs */
+  $('tbodyMajeurs').innerHTML = MAJEURS.map(v => `
+    <tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong> <span class="mono text-muted">${v.sub}</span></td>
+      <td>${v.role.split('·')[0].trim()}</td>
+      <td class="num accent">${v.ajrM} ${v.unite}</td>
+      <td>${v.carence.split(':')[0].split('·')[0].trim()}</td>
+    </tr>`).join('');
+  $('cardsMajeurs').innerHTML = MAJEURS.map(v => cardHtml(v, 'min')).join('');
+
+  /* Oligo */
+  $('tbodyOligo').innerHTML = OLIGO.map(v => `
+    <tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong> <span class="mono text-muted">${v.sub}</span></td>
+      <td>${v.role.split('·')[0].trim()}</td>
+      <td class="num accent">${v.ajrM != null ? v.ajrM + ' ' + v.unite : '—'}</td>
+      <td>${v.carence.split(':')[0].split('·')[0].trim()}</td>
+    </tr>`).join('');
+  $('cardsOligo').innerHTML = OLIGO.map(v => cardHtml(v, 'oligo')).join('');
+
+  /* Carences */
+  $('tbodyCarences').innerHTML = [...HYDRO, ...LIPO].map(v => `
+    <tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong></td>
+      <td>${v.signes}</td>
+      <td>${v.tardif}</td>
+      <td class="mono">${v.marqueur}</td>
+    </tr>`).join('');
+
+  $('tbodyCarencesMin').innerHTML = [...MAJEURS, ...OLIGO].map(v => `
+    <tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong></td>
+      <td>${v.signes}</td>
+      <td>${v.tardif}</td>
+      <td class="mono">${v.marqueur}</td>
+    </tr>`).join('');
+
+  /* Tox */
+  const toxList = ALL.filter(v => v.ul != null);
+  $('tbodyTox').innerHTML = toxList.map(v => `
+    <tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong></td>
+      <td class="num mono">${v.ul} ${v.unite}/j</td>
+      <td>${toxiciteEffet(v)}</td>
+    </tr>`).join('');
+
+  /* Interactions */
+  $('tbodyInteractions').innerHTML = interactionsData.map(it => `
+    <tr data-modal="int-${it.id}" style="cursor:pointer">
+      <td><strong>${it.nutriment}</strong></td>
+      <td>${it.medicament}</td>
+      <td>${it.mecanisme}</td>
+      <td>${it.conduite}</td>
+    </tr>`).join('');
+
+  $('cardsSynergies').innerHTML = synergiesData.map(s => `
+    <div class="vit-card" data-modal="syn-${s.id}">
+      <div class="vc-title">${s.titre}</div>
+      <div class="vc-sub">${s.sous}</div>
+      <div class="vc-role">${s.role}</div>
+    </div>`).join('');
+}
+
+function cardHtml(v, cls) {
+  return `<div class="vit-card ${cls}" data-modal="nut-${v.id}" data-tooltip="<strong>${v.nom}</strong><br>${v.sources}">
+    <div class="vc-title">${v.nom}</div>
+    <div class="vc-sub">${v.sub}${v.ajrM != null ? ' · ' + v.ajrM + ' ' + v.unite + '/j' : ''}</div>
+    <div class="vc-role">${v.role.split('·')[0].trim()}.</div>
+  </div>`;
+}
+
+function toxiciteEffet(v) {
+  const map = {
+    A: 'Hépatotoxicité, tératogénicité',
+    D: 'Hypercalcémie, lithiase rénale',
+    E: 'Risque hémorragique',
+    B3: 'Flush, hépatotoxicité',
+    B6: 'Neuropathie sensitive',
+    C: 'Troubles digestifs, hyperoxalurie',
+    B9: 'Masque la carence en B12',
+    CA: 'Hypercalcémie, lithiase',
+    MG: 'Diarrhée',
+    NA: 'Hypertension',
+    FE: 'Surcharge hépatique',
+    ZN: 'Carence en cuivre',
+    CU: 'Hépatotoxicité',
+    SE: 'Sélénose',
+    I: 'Dysthyroïdie',
+    F: 'Fluorose',
+    MO: 'Troubles neurologiques',
+    B: 'Troubles digestifs',
+    CHOLINE: 'Hypotension, odeur corporelle'
+  };
+  return map[v.id] || 'Effets indésirables';
+}
+
+/* ============================================================
+   INTERACTIONS & SYNERGIES DATA
+   ============================================================ */
+const interactionsData = [
+  { id:'k-avk', nutriment:'Vitamine K', medicament:'AVK (warfarine)', mecanisme:'Antagonisme · dégradation des facteurs vitamine K-dépendants', conduite:'Apport stable' },
+  { id:'b12-metformine', nutriment:'Vitamine B12', medicament:'Metformine', mecanisme:'Diminution de l\'absorption iléale', conduite:'Surveillance' },
+  { id:'folate-mtx', nutriment:'Folates (B9)', medicament:'Méthotrexate', mecanisme:'Inhibition de la DHFR', conduite:'Acide folinique' },
+  { id:'d-cortico', nutriment:'Vitamine D', medicament:'Corticoïdes', mecanisme:'Diminution de l\'absorption calcique', conduite:'Supplémentation' },
+  { id:'b6-isoniazide', nutriment:'Vitamine B6', medicament:'Isoniazide', mecanisme:'Inhibition de la pyridoxal kinase', conduite:'Supplémentation' },
+  { id:'c-fer', nutriment:'Vitamine C', medicament:'Fer non héminique', mecanisme:'Réduction Fe³⁺ → Fe²⁺', conduite:'Synergie' },
+  { id:'a-orlistat', nutriment:'Vitamines A, D, E, K', medicament:'Orlistat', mecanisme:'Malabsorption des lipides', conduite:'Supplémentation' },
+  { id:'b1-alcool', nutriment:'Vitamine B1', medicament:'Alcool chronique', mecanisme:'Absorption et réabsorption diminuées', conduite:'Risque élevé' },
+  { id:'zn-cu', nutriment:'Zinc', medicament:'Cuivre', mecanisme:'Induction de la métallothionéine', conduite:'Éviter l\'excès de zinc' },
+  { id:'ca-fe', nutriment:'Calcium', medicament:'Fer', mecanisme:'Compétition d\'absorption', conduite:'Décaler les prises' }
+];
+
+const synergiesData = [
+  { id:'c-e', titre:'➕ Vitamine C + Vitamine E', sous:'Synergie antioxydante', role:'La vitamine C régénère le radical tocochéryle en α-tocophérol actif.' },
+  { id:'d-ca', titre:'➕ Vitamine D + Calcium', sous:'Synergie calcique', role:'La 1,25(OH)₂D₃ augmente l\'absorption intestinale du calcium.' },
+  { id:'k-ca', titre:'➕ Vitamine K + Calcium', sous:'Minéralisation osseuse', role:'Carboxylation de l\'ostéocalcine → fixation du calcium sur la matrice.' },
+  { id:'b12-b6', titre:'➖ Vitamine B12 – Folates', sous:'Piège de la méthylmalonyl-CoA', role:'Un excès de folates peut masquer une carence en B12.' },
+  { id:'cu-zn', titre:'➖ Zinc – Cuivre', sous:'Antagonisme compétitif', role:'Un excès de zinc induit une carence en cuivre.' },
+  { id:'a-d', titre:'➖ Vitamine A – Vitamine D', sous:'Antagonisme compétitif (RXR)', role:'Un excès de rétinoïdes antagonise les effets osseux de la vitamine D.' }
+];
+
+interactionsData.forEach(it => {
+  modalData['int-' + it.id] = {
+    title: `Interaction · ${it.nutriment} × ${it.medicament}`,
+    body: `<p><strong>Mécanisme :</strong> ${it.mecanisme}.</p><h4>Conduite à tenir</h4><p>${it.conduite}.</p>`
+  };
+});
+synergiesData.forEach(s => {
+  modalData['syn-' + s.id] = {
+    title: s.titre,
+    body: `<p>${s.role}</p>`
+  };
+});
+
+/* ============================================================
+   AJR CALCULATOR
+   ============================================================ */
+const PROFILES = {
+  enfant:     { label: 'Enfant (4–8 ans)',   factor: 0.55, overrides: { D: 10, B12: 1.2, C: 25, B9: 200, CA: 800, FE: 10, ZN: 5 } },
+  ado:        { label: 'Adolescent (14–18)', factor: 0.90, overrides: { C: 75, D: 15, B9: 400, CA: 1200, FE: 15, ZN: 11 } },
+  homme:      { label: 'Adulte homme',       factor: 1.00, overrides: {} },
+  femme:      { label: 'Adulte femme',       factor: 1.00, overrides: {} },
+  grossesse:  { label: 'Femme enceinte',     factor: 1.00, overrides: { B9: 600, B12: 2.6, C: 120, D: 15, A: 800, FE: 16, I: 200, ZN: 11 } },
+  allaitement:{ label: 'Femme allaitante',   factor: 1.00, overrides: { B9: 500, B12: 2.8, C: 130, A: 1300, FE: 16, I: 200, ZN: 12 } }
+};
+
+function computeAjr(v, profileKey) {
+  const p = PROFILES[profileKey];
+  if (v.ajrM == null) return null;
+  const base = (profileKey === 'femme' || profileKey === 'grossesse' || profileKey === 'allaitement') ? v.ajrF : v.ajrM;
+  if (Object.prototype.hasOwnProperty.call(p.overrides, v.id)) return p.overrides[v.id];
+  const val = base * p.factor;
+  if (val >= 100) return Math.round(val / 10) * 10;
+  if (val >= 10) return Math.round(val);
+  if (val >= 1) return Math.round(val * 10) / 10;
+  return Math.round(val * 100) / 100;
+}
+
+function renderAjr() {
+  const profileKey = $('profil').value;
+  const p = PROFILES[profileKey];
+  $('profilLabel').textContent = p.label;
+
+  const rows = ALL.map(v => ({ v, ajr: computeAjr(v, profileKey) }));
+
+  $('tbodyAjr').innerHTML = rows.map(({ v, ajr }) => {
+    const ajrTxt = ajr != null ? ajr + ' ' + v.unite : '—';
+    const ulTxt = v.ul ? v.ul + ' ' + v.unite : '—';
+    return `<tr data-modal="nut-${v.id}" style="cursor:pointer">
+      <td><strong>${v.nom}</strong><br><span class="mono text-muted" style="font-size:10.5px">${v.sub}</span></td>
+      <td>${catTag(v.cat)}</td>
+      <td class="num accent">${ajrTxt}</td>
+      <td class="mono">${v.unite}/j</td>
+      <td class="num mono">${ulTxt}</td>
+    </tr>`;
+  }).join('');
+
+  drawAjrChart(rows);
+}
+
+function drawAjrChart(rows) {
+  const c = $('chartAjr');
+  const s = setupCanvas(c);
+  if (!s) return;
+  const { ctx, W, H } = s;
+  ctx.clearRect(0, 0, W, H);
+
+  const pad = { l: 112, r: 62, t: 8, b: 18 };
+  const w = W - pad.l - pad.r;
+  const h = H - pad.t - pad.b;
+
+  const valid = rows.filter(r => r.ajr != null);
+  const sorted = [...valid].sort((a, b) => {
+    const av = a.ajr * (a.v.unite === 'mg' ? 1000 : 1);
+    const bv = b.ajr * (b.v.unite === 'mg' ? 1000 : 1);
+    return bv - av;
+  });
+
+  const vals = sorted.map(r => r.ajr * (r.v.unite === 'mg' ? 1000 : 1));
+  const logVals = vals.map(v => Math.log10(Math.max(v, 0.01)));
+  const minL = Math.floor(Math.min(...logVals));
+  const maxL = Math.ceil(Math.max(...logVals));
+  const rowH = h / sorted.length;
+
+  const colors = { H:'#0055A4', L:'#6B4FBB', M:'#0F766E', O:'#D97706', AP:'#0E7490' };
+
+  sorted.forEach((r, i) => {
+    const vUg = r.ajr * (r.v.unite === 'mg' ? 1000 : 1);
+    const lv = Math.log10(Math.max(vUg, 0.01));
+    const frac = (lv - minL) / (maxL - minL);
+    const barW = Math.max(2, w * frac);
+    const y = pad.t + i * rowH + rowH * 0.18;
+    const barH = rowH * 0.64;
+
+    ctx.fillStyle = '#EAF1F8';
+    ctx.fillRect(pad.l, y, w, barH);
+    ctx.fillStyle = colors[r.v.cat] || '#0055A4';
+    ctx.fillRect(pad.l, y, barW, barH);
+
+    ctx.fillStyle = '#2C4A6E';
+    ctx.font = '700 9.5px monospace';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(r.v.nom.replace('Vitamine ', 'Vit. '), pad.l - 8, y + barH / 2);
+
+    ctx.fillStyle = '#0B2545';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${r.ajr} ${r.v.unite}`, pad.l + w + 6, y + barH / 2);
+  });
+
+  ctx.strokeStyle = '#B8CCE4';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t);
+  ctx.lineTo(pad.l, pad.t + h);
+  ctx.stroke();
+
+  ctx.fillStyle = '#6B7F98';
+  ctx.font = '9px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('échelle log₁₀ (µg/j)', pad.l + w / 2, H - 4);
+}
+
+$('profil').addEventListener('change', () => {
+  renderAjr();
+  toast('Profil mis à jour', PROFILES[$('profil').value].label, 'info', 2000);
+});
+
+/* ============================================================
+   TOXICITY SIMULATOR
+   ============================================================ */
+const TOX_LIST = ALL.filter(v => v.ajrM != null).map(v => ({
+  id: v.id, nom: v.nom, ajr: v.ajrM, ul: v.ul, unite: v.unite,
+  max: v.ul ? Math.ceil(v.ul * 2) : Math.ceil(v.ajrM * 20),
+  step: v.unite === 'µg' ? 5 : (v.unite === 'mg' && v.ajrM < 10 ? 0.1 : 1)
+}));
+
+function initToxSelect() {
+  const sel = $('toxVit');
+  sel.innerHTML = TOX_LIST.map(d => `<option value="${d.id}">${d.nom}</option>`).join('');
+  sel.value = 'D';
+  updateTox();
+}
+
+function updateTox() {
+  const id = $('toxVit').value;
+  const d = TOX_LIST.find(x => x.id === id);
+  const slider = $('toxDose');
+  slider.max = d.max;
+  slider.step = d.step;
+
+  let dose = parseFloat(slider.value);
+  if (dose > d.max) { dose = d.max; slider.value = d.max; }
+
+  $('toxVal').textContent = fmtDose(dose, d.step) + ' ' + d.unite + '/j';
+
+  const ajrPct = (dose / d.ajr) * 100;
+  const ulPct = d.ul ? (dose / d.ul) * 100 : Math.min(100, (dose / (d.ajr * 10)) * 100);
+
+  $('toxAjrPct').textContent = fmt(ajrPct, 0) + ' %';
+  $('toxAjrBar').style.width = Math.min(100, ajrPct) + '%';
+  $('toxAjrBar').className = 'gauge-fill ' + (ajrPct < 50 ? 'red' : ajrPct < 100 ? 'yellow' : 'green');
+
+  $('toxUlPct').textContent = d.ul ? fmt(ulPct, 0) + ' %' : '—';
+  $('toxUlBar').style.width = Math.min(100, ulPct) + '%';
+  $('toxUlBar').className = 'gauge-fill ' + (ulPct < 25 ? 'green' : ulPct < 100 ? 'yellow' : 'red');
+
+  const status = $('toxStatus');
+  const note = $('toxNote');
+  let cls, st, msg;
+
+  if (dose < d.ajr * 0.5) {
+    cls = 'alert danger'; st = '⚠️ Carence probable';
+    msg = `<strong>Apport très insuffisant</strong> (${fmt(ajrPct,0)} % de l'AJR). Risque de carence à moyen terme.`;
+  } else if (dose < d.ajr) {
+    cls = 'alert warn'; st = '⚠️ Apport insuffisant';
+    msg = `<strong>Apport inférieur à l'AJR</strong> (${fmt(ajrPct,0)} %). À corriger par l'alimentation ou une supplémentation adaptée.`;
+  } else if (d.ul && dose > d.ul) {
+    cls = 'alert danger'; st = '🚨 Dépassement de l\'UL';
+    msg = `<strong>Dose supérieure à la limite de sécurité</strong> (${fmt(ulPct,0)} % de l'UL). Risque d'hypervitaminose ou d'hyperminéralémie.`;
+  } else if (!d.ul && dose > d.ajr * 10) {
+    cls = 'alert warn'; st = '⚠️ Apport très élevé';
+    msg = `Aucune UL n'est établie pour ce nutriment, mais un apport > 10 × AJR n'apporte pas de bénéfice démontré.`;
+  } else {
+    cls = 'alert success'; st = '✅ Apport satisfaisant';
+    msg = `<strong>Apport dans la fenêtre de sécurité.</strong> ${fmt(ajrPct,0)} % de l'AJR${d.ul ? ' · ' + fmt(ulPct,0) + ' % de l\'UL' : ' · pas d\'UL établie'}.`;
+  }
+
+  status.textContent = st;
+  status.style.color = cls.includes('danger') ? 'var(--fr-red)' : cls.includes('warn') ? 'var(--yellow)' : 'var(--green)';
+  note.className = cls;
+  note.innerHTML = `<span class="alert-icon">${cls.includes('danger') ? '🚨' : cls.includes('warn') ? '⚠️' : '✅'}</span><div>${msg}</div>`;
+}
+
+function fmtDose(x, step) {
+  const d = step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
+  return fmt(x, d);
+}
+
+$('toxVit').addEventListener('change', () => {
+  const d = TOX_LIST.find(x => x.id === $('toxVit').value);
+  $('toxDose').value = Math.min(d.max, d.ajr);
+  updateTox();
+});
+$('toxDose').addEventListener('input', updateTox);
+
+/* ============================================================
+   CHARTS
+   ============================================================ */
+function drawDonut() {
+  const c = $('chartDonut');
+  const s = setupCanvas(c);
+  if (!s) return;
+  const { ctx, W, H } = s;
+  ctx.clearRect(0, 0, W, H);
+
+  const cx = W / 2, cy = H / 2;
+  const R0 = Math.min(W, H) * 0.36;
+  const R1 = R0 * 0.62;
+
+  const parts = [
+    { value: 9, color: '#0055A4' },
+    { value: 4, color: '#6B4FBB' },
+    { value: 7, color: '#0F766E' },
+    { value: 16, color: '#D97706' },
+    { value: 4, color: '#0E7490' }
+  ];
+  const total = parts.reduce((a, b) => a + b.value, 0);
+  let angle = -Math.PI / 2;
+
+  parts.forEach(p => {
+    const sweep = (p.value / total) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R0, angle, angle + sweep);
+    ctx.arc(cx, cy, R1, angle + sweep, angle, true);
+    ctx.closePath();
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    angle += sweep;
+  });
+
+  ctx.fillStyle = '#0B2545';
+  ctx.font = '700 22px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('40', cx, cy - 6);
+  ctx.fillStyle = '#6B7F98';
+  ctx.font = '700 9px monospace';
+  ctx.fillText('MICRONUTRIMENTS', cx, cy + 14);
+}
+
+function drawPrevChart() {
+  const c = $('chartPrev');
+  const s = setupCanvas(c);
+  if (!s) return;
+  const { ctx, W, H } = s;
+  ctx.clearRect(0, 0, W, H);
+
+  const data = [
+    { label: 'Vitamine D', val: 40 },
+    { label: 'Folates (B9)', val: 20 },
+    { label: 'Fer', val: 18 },
+    { label: 'Vitamine B12', val: 10 },
+    { label: 'Vitamine A', val: 10 },
+    { label: 'Zinc', val: 9 },
+    { label: 'Vitamine C', val: 8 },
+    { label: 'Vitamine B6', val: 8 },
+    { label: 'Riboflavine (B2)', val: 6 },
+    { label: 'Calcium', val: 6 },
+    { label: 'Iode', val: 5 },
+    { label: 'Sélénium', val: 4 }
+  ];
+
+  const pad = { l: 110, r: 52, t: 8, b: 18 };
+  const w = W - pad.l - pad.r;
+  const h = H - pad.t - pad.b;
+  const max = 45;
+  const rowH = h / data.length;
+
+  data.forEach((d, i) => {
+    const y = pad.t + i * rowH + rowH * 0.16;
+    const barH = rowH * 0.68;
+    const barW = w * (d.val / max);
+
+    ctx.fillStyle = '#EAF1F8';
+    ctx.fillRect(pad.l, y, w, barH);
+
+    const grad = ctx.createLinearGradient(pad.l, 0, pad.l + barW, 0);
+    if (d.val >= 30) { grad.addColorStop(0, '#EF4135'); grad.addColorStop(1, '#C42B20'); }
+    else if (d.val >= 15) { grad.addColorStop(0, '#D97706'); grad.addColorStop(1, '#B8860B'); }
+    else { grad.addColorStop(0, '#0055A4'); grad.addColorStop(1, '#003F7D'); }
+    ctx.fillStyle = grad;
+    ctx.fillRect(pad.l, y, barW, barH);
+
+    ctx.fillStyle = '#2C4A6E';
+    ctx.font = '700 10px monospace';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(d.label, pad.l - 8, y + barH / 2);
+
+    ctx.fillStyle = '#0B2545';
+    ctx.textAlign = 'left';
+    ctx.fillText(d.val + ' %', pad.l + w + 8, y + barH / 2);
+  });
+
+  ctx.fillStyle = '#6B7F98';
+  ctx.font = '9px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('Prévalence estimée (%)', pad.l + w / 2, H - 4);
+}
+
+function drawDoseChart() {
+  const c = $('chartDose');
+  const s = setupCanvas(c);
+  if (!s) return;
+  const { ctx, W, H } = s;
+  ctx.clearRect(0, 0, W, H);
+
+  const pad = { l: 44, r: 14, t: 12, b: 26 };
+  const w = W - pad.l - pad.r;
+  const h = H - pad.t - pad.b;
+
+  const xOf = dose => pad.l + w * (Math.log10(Math.max(dose, 0.5)) - Math.log10(0.5)) / (Math.log10(400) - Math.log10(0.5));
+  const x0 = xOf(0.5), x1 = xOf(10), x2 = xOf(100), x3 = xOf(400);
+
+  ctx.fillStyle = 'rgba(184,134,11,.12)';
+  ctx.fillRect(x0, pad.t, x1 - x0, h);
+  ctx.fillStyle = 'rgba(27,127,75,.12)';
+  ctx.fillRect(x1, pad.t, x2 - x1, h);
+  ctx.fillStyle = 'rgba(239,65,53,.12)';
+  ctx.fillRect(x2, pad.t, x3 - x2, h);
+
+  ctx.strokeStyle = 'rgba(214,224,236,.8)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + h * i / 4;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + w, y); ctx.stroke();
+  }
+
+  const curve = dose => {
+    const x = Math.log10(Math.max(dose, 0.5));
+    const mu = Math.log10(30);
+    const sigma = 0.75;
+    return Math.exp(-Math.pow((x - mu) / sigma, 2));
+  };
+
+  ctx.strokeStyle = '#0055A4';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const dose = Math.pow(10, Math.log10(0.5) + (Math.log10(400) - Math.log10(0.5)) * i / 200);
+    const x = pad.l + w * i / 200;
+    const val = curve(dose);
+    const y = pad.t + h * (1 - val);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  const markers = [
+    { x: xOf(10), label: '10 µg', color: '#B8860B' },
+    { x: xOf(100), label: '100 µg', color: '#EF4135' }
+  ];
+  markers.forEach(m => {
+    ctx.strokeStyle = m.color;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(m.x, pad.t); ctx.lineTo(m.x, pad.t + h); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = m.color;
+    ctx.font = '700 9px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(m.label, m.x, pad.t + 8);
+  });
+
+  ctx.fillStyle = '#6B7F98';
+  ctx.font = '9px monospace';
+  ctx.textAlign = 'center';
+  [1, 10, 50, 100, 400].forEach(d => ctx.fillText(d + ' µg', xOf(d), H - 8));
+
+  ctx.textAlign = 'right';
+  ctx.fillText('statut', pad.l - 6, pad.t + h / 2);
+}
+
+/* ============================================================
+   PAGE REDRAW
+   ============================================================ */
+function redrawPage(page) {
+  if (page === 'overview') drawDonut();
+  if (page === 'apports') renderAjr();
+  if (page === 'carences') drawPrevChart();
+  if (page === 'toxicite') drawDoseChart();
+}
+
+/* ============================================================
+   EXPORT & PRINT
+   ============================================================ */
+$('exportBtn').addEventListener('click', () => {
+  const profileKey = $('profil').value;
+  const data = {
+    timestamp: new Date().toISOString(),
+    referentiel: 'Micronutriments · Console Physiologique v2.0',
+    total: ALL.length,
+    profil: PROFILES[profileKey].label,
+    micronutriments: ALL.map(v => ({
+      nom: v.nom,
+      classe: v.cat,
+      ajr: computeAjr(v, profileKey),
+      unite: v.unite,
+      ul: v.ul
+    })),
+    simulation_toxicite: {
+      nutriment: TOX_LIST.find(x => x.id === $('toxVit').value)?.nom,
+      dose: parseFloat($('toxDose').value),
+      unite: TOX_LIST.find(x => x.id === $('toxVit').value)?.unite
+    }
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `micronutriments-${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Export réussi', 'Données sauvegardées en JSON', 'success');
+});
+
+$('printBtn').addEventListener('click', () => window.print());
+
+/* ============================================================
+   CLOCK
+   ============================================================ */
+function updateClock() {
+  $('sbClock').textContent = new Date().toLocaleTimeString('fr-FR');
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey) {
+    if (e.key === 'p') { e.preventDefault(); $('printBtn').click(); }
+    if (e.key === 'e') { e.preventDefault(); $('exportBtn').click(); }
+  }
+  if (e.key === 'Escape') $('modalOverlay').classList.remove('visible');
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  renderTables();
+  renderAjr();
+  initToxSelect();
+
+  setTimeout(() => {
+    drawDonut();
+    drawPrevChart();
+    drawDoseChart();
+    drawAjrChart(ALL.map(v => ({ v, ajr: computeAjr(v, 'homme') })));
+  }, 200);
+}
+
+window.addEventListener('resize', () => {
+  const active = document.querySelector('.page.active');
+  if (!active) return;
+  redrawPage(active.id.replace('page-', ''));
+});
+
+init();
+
+setTimeout(() => {
+  toast('Micronutriments · Console Physiologique', '40 nutriments · Ctrl+E export · Ctrl+P impression', 'info', 5000);
+}, 800);
+</script>
+</body>
+</html>
+
